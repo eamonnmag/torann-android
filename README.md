@@ -1,4 +1,4 @@
-# Torann — Irish for noise
+# Torann | Irish for noise
 
 A comprehensive Android application for monitoring, recording, and visualizing noise levels with location tagging.
 
