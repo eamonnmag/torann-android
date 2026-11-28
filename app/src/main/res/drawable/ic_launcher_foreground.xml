@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Four interwoven sound waves forming a lens; content sits inside the
+     66dp adaptive-icon safe zone (x 26..82, y 34..74 of a 108 canvas). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- deep blue: lower envelope -->
+    <path
+        android:pathData="M26,54 C34,62 44,73.5 58,73.5 C70,73.5 78,62 82,54"
+        android:strokeColor="#2350A0"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- mid blue: early hump, late trough -->
+    <path
+        android:pathData="M26,54 C30,50 34,46 39,46 C48,46 54,58 64,58 C72,58 78,56 82,54"
+        android:strokeColor="#3B82C4"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- sky blue: upper envelope -->
+    <path
+        android:pathData="M26,54 C36,56 44,34.5 58,34.5 C70,34.5 78,46 82,54"
+        android:strokeColor="#5DADE2"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- teal: inner wave -->
+    <path
+        android:pathData="M26,55 C38,60 48,46 62,46 C72,46 78,50 82,54"
+        android:strokeColor="#6CD4BE"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

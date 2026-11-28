@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Space reserved under scrolling content for the floating nav bar -->
+    <dimen name="nav_overlay_space">104dp</dimen>
+</resources>

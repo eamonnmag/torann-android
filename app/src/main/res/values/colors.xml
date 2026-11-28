@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand palette (sampled from the app icon) -->
+    <color name="brand_navy">#FF1B2830</color>
+    <color name="brand_sky">#FF5DADE2</color>
+    <color name="brand_blue">#FF3B82C4</color>
+    <color name="brand_deep">#FF2350A0</color>
+    <color name="brand_teal">#FF6CD4BE</color>
+
+    <!-- Dark surfaces -->
+    <color name="background">#FF121C22</color>
+    <color name="surface">#FF1B2830</color>
+    <color name="surface_high">#FF22333D</color>
+    <color name="surface_highest">#FF2B3F4B</color>
+    <color name="outline">#FF34505E</color>
+    <color name="outline_variant">#FF263A45</color>
+    <color name="text_primary">#FFECF3F7</color>
+    <color name="text_secondary">#FF9DB3BF</color>
+    <color name="text_tertiary">#FF6E8794</color>
+    <color name="on_brand">#FF0B1419</color>
+    <color name="scrim_soft">#E6121C22</color>
+    <color name="nav_glass">#F01B2830</color>
+    <color name="nav_indicator">#332F8FD6</color>
+
+    <!-- Noise-level scale (quiet → extreme) -->
+    <color name="level_quiet">#FF6CD4BE</color>
+    <color name="level_moderate">#FF5DADE2</color>
+    <color name="level_busy">#FFF5B754</color>
+    <color name="level_loud">#FFF08A4B</color>
+    <color name="level_extreme">#FFE8575A</color>
+
+    <!-- Time-of-day -->
+    <color name="period_day">#FFF5B754</color>
+    <color name="period_evening">#FF9B8CF0</color>
+    <color name="period_night">#FF3B82C4</color>
+
+    <!-- Legacy names kept for compatibility -->
+    <color name="accent_blue">@color/brand_sky</color>
+    <color name="red_500">@color/level_extreme</color>
+    <color name="green_500">@color/brand_teal</color>
+</resources>
