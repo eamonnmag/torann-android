@@ -24,6 +24,12 @@ Edit captions in `SCREENS` inside the script.
 
 Screenshots come from the **demo** build type (`./gradlew :app:assembleDemo`, app id `app.torann.demo`). It seeds 30 days of synthetic readings and notes around public places in central Dublin and replaces the microphone with a synthetic signal, so no real user data or locations appear in the store. Capture on a 1080×1920 emulator with the system-UI demo mode on (clean status bar).
 
+## Website
+
+The marketing site and privacy policy live in `docs/` and are served by GitHub Pages at https://eamonnmag.github.io/torann-android/
+(Settings → Pages → Deploy from a branch → `main` / `/docs`). Regenerate images with
+`python3 store/tools/make_site_assets.py`. The site makes no third-party requests (self-hosted Inter, no analytics).
+
 ## Upload
 
 **Manual:** Play Console → *Grow → Store presence → Main store listing*. Paste the texts and upload the icon, feature graphic and phone screenshots in order.
@@ -34,8 +40,8 @@ Screenshots come from the **demo** build type (`./gradlew :app:assembleDemo`, ap
 
 - **App category:** Tools. **Tags:** decibel meter, sound meter, noise meter
 - **Contact details:** an email address is required
-- **Privacy policy URL:** host `privacy-policy.md` (e.g. at `https://torann.app/privacy`) and fill in the contact email first
-- **Data safety:** audio, location and notes are processed and stored only on the device, and nothing is sent to the developer. Export happens only when the user starts it through the share menu. Map tiles are loaded from OpenFreeMap, which sees the device's IP address and the map area requested; check how Google's current Data safety guidance classifies that before answering.
+- **Privacy policy URL:** https://eamonnmag.github.io/torann-android/privacy.html (served by GitHub Pages from `docs/`) and fill in the contact email first
+- **Data safety:** audio, location and notes are processed and stored only on the device, and nothing is sent to the developer. Export happens only when the user starts it through the share menu. Map tiles are loaded from OpenFreeMap, which sees the device's IP address and the map area requested, and the opt-in “Show place name” on share images sends approximate coordinates to the platform geocoder (Google on most devices); check how Google's current Data safety guidance classifies that before answering.
 - **Content rating:** complete the questionnaire (no user-generated content is shared, no ads)
 
 ## Listing keywords

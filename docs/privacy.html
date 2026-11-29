@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Torann</title>
+<meta name="description" content="How Torann handles your data: audio is analysed on your phone and never recorded; readings, notes and locations stay on your device.">
+<meta name="theme-color" content="#0e171d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="canonical" href="https://eamonnmag.github.io/torann-android/privacy.html">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="40" height="30">Torann</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="./#features">Features</a>
+      <a class="hide-sm" href="./#faq">FAQ</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="eyebrow">Privacy policy</div>
+    <h1>Your sound stays on your phone.</h1>
+    <p class="updated">Last updated 29 November 2026</p>
+
+    <div class="summary">
+      <strong>In short:</strong> Torann analyses audio on your device and never records it. Your readings, notes, sessions and locations are stored only on your phone. There is no account, no advertising and no analytics, and the developer receives none of your data.
+    </div>
+
+    <h2>What the app processes</h2>
+    <table class="table">
+      <thead><tr><th>Data</th><th>How it’s used</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td>Microphone audio</td><td>Analysed in real time to calculate sound levels (dBA).</td><td>Never recorded, saved or uploaded. Only the resulting numbers are stored.</td></tr>
+        <tr><td>Location (optional)</td><td>Attached to readings, notes and sessions to show them on the noise map.</td><td>Stored only on your device.</td></tr>
+        <tr><td>Notes, tags and session names</td><td>Shown in your history, map, exports and share images.</td><td>Stored only on your device.</td></tr>
+        <tr><td>Settings</td><td>Calibration offset and custom tags.</td><td>Stored only on your device.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Services the app contacts</h2>
+    <p><strong>Map tiles.</strong> To show the map, the app downloads map tiles from OpenFreeMap (tiles.openfreemap.org). Like any website, that service receives your IP address and the map area being loaded. It does not receive your readings, notes or saved locations.</p>
+    <p><strong>Place names on share images (only if you turn it on).</strong> When you enable “Show place name” while sharing a session, the app asks your phone’s built-in geocoding service for the town or area of that session. On most Android phones this service is provided by Google, so the session’s approximate coordinates are sent to it for this lookup. It is off by default, and the image only ever shows the town or area — never coordinates.</p>
+
+    <h2>Sharing and exports</h2>
+    <p>When you share a session image or export notes as CSV, the app creates the file on your phone and opens Android’s share menu. You decide where it goes; the developer never receives it. CSV exports can include the locations of your notes.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Microphone</strong> — required to measure sound.</li>
+      <li><strong>Location</strong> — optional; used to place readings on the map.</li>
+      <li><strong>Notifications</strong> — shows the ongoing measurement notification.</li>
+    </ul>
+    <p>You can change these at any time in Android settings.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Everything is kept on your device until you delete it. Uninstalling the app, or clearing its storage in Android settings, permanently removes all readings, notes, sessions and settings.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children and does not knowingly collect personal information from anyone.</p>
+
+    <h2>This website</h2>
+    <p>This site uses no cookies, analytics or third-party resources; fonts are served from this site. The hosting provider (GitHub Pages) may log technical data such as IP addresses to operate the service.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published on this page with an updated date.</p>
+
+    <h2>Contact</h2>
+    <!-- TODO: replace with the real contact address before publishing -->
+    <p>Questions about privacy: <span class="todo">[your contact email]</span></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Torann · <em>torann</em> (Irish): noise</div>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="./#faq">FAQ</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
