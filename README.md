@@ -1,6 +1,18 @@
 # Torann | Irish for noise
 
+<img src="store/graphics/icon-512.png" width="96" align="left" hspace="12"/>
+
 A comprehensive Android application for monitoring, recording, and visualizing noise levels with location tagging.
+
+**Live • History • Map** — measure sound wherever you are, review your exposure over time, and see how loud the places in your life really are.
+
+<div align="center">
+  <img src="store/graphics/phone/01-live.png" width="220"/>
+  <img src="store/graphics/phone/02-note.png" width="220"/>
+  <img src="store/graphics/phone/03-hist1.png" width="220"/>
+  <img src="store/graphics/phone/04-hist2.png" width="220"/>
+  <img src="store/graphics/phone/06-map2.png" width="220"/>
+</div>
 
 ## Features
 
@@ -181,6 +193,7 @@ This project is open source and available for educational purposes.
 ## Acknowledgements
 
 Built with [Lumo](https://lumo.proton.me), Proton's privacy-first coding agent.
+Store graphics and listing copy live under [`store/`](store/).
 
 ## Contributing
 

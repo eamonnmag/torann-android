@@ -31,9 +31,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import app.torann.R
+import app.torann.BuildConfig
 import app.torann.audio.AWeighting
+import app.torann.audio.SyntheticSignal
 import app.torann.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -60,6 +64,14 @@ class MonitoringService : Service(), LocationListener {
 
     private val binder = LocalBinder()
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /** Not cancelled in onDestroy, so the final session write always completes. */
+    private val persistScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private var sessionInsert: Deferred<Long>? = null
+    private var sessionStartTs = 0L
+    private val _finishedSession = MutableLiveData<Long>()
+    /** Id of the session that just ended (emitted once per Stop). */
+    val finishedSession: LiveData<Long> = _finishedSession
 
     private var audioRecord: AudioRecord? = null
     @Volatile private var isRecording = false
@@ -117,6 +129,18 @@ class MonitoringService : Service(), LocationListener {
         (10 * log10(meanSquare) + BASE_OFFSET_DB + calibrationOffset).toFloat().coerceIn(0f, 160f)
 
     private var fastMs = -1.0
+
+    // Warm-up: skip the first chunks while the mic and the A-weighting filter settle
+    // (start-up samples are near-silent and produced bogus ~1 dB minimums).
+    private var warmupChunks = 0
+    private val WARMUP_CHUNKS = 5 // 5 × 100 ms
+
+    // 1-second history for the session timeline (Leq and Fast max per second)
+    private val secLeq = ArrayList<Float>()
+    private val secMax = ArrayList<Float>()
+    private var secMsSum = 0.0
+    private var secChunks = 0
+    private var secPeakDb = Float.NEGATIVE_INFINITY
     private var intervalSum = 0.0
     private var intervalChunks = 0
     private var lastStoreTs = 0L
@@ -257,7 +281,10 @@ class MonitoringService : Service(), LocationListener {
 
         var record: AudioRecord? = null
         var readSamples = 0
-        outer@ for ((src, label) in sources) for (rate in SAMPLE_RATES) {
+        if (BuildConfig.DEMO) {
+            // Demo build (store screenshots): synthetic signal instead of the microphone.
+            readSamples = 4800; sampleRate = 48000; audioSourceLabel = "Demo signal"
+        } else outer@ for ((src, label) in sources) for (rate in SAMPLE_RATES) {
             val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             if (minBuf <= 0) continue
             val chunk = rate / 10 // 100 ms per read
@@ -271,7 +298,7 @@ class MonitoringService : Service(), LocationListener {
             }
             r?.release()
         }
-        if (record == null) {
+        if (record == null && !BuildConfig.DEMO) {
             Log.e(TAG, "AudioRecord init failed for all sources/rates")
             return false
         }
@@ -290,15 +317,20 @@ class MonitoringService : Service(), LocationListener {
         } catch (e: Exception) {
             // e.g. ForegroundServiceStartNotAllowedException when started from background
             Log.e(TAG, "startForeground failed", e)
-            record.release()
+            record?.release()
             stopSelf()
             return false
         }
 
         audioRecord = record
         resetSession()
+        sessionStartTs = System.currentTimeMillis()
+        val startTs = sessionStartTs
+        sessionInsert = persistScope.async {
+            TorannDatabase.getInstance(applicationContext).sessionDao().insert(Session(startTs = startTs))
+        }
         isRecording = true
-        record.startRecording()
+        record?.startRecording()
         _isMonitoring.value = true
         startLocationUpdates()
 
@@ -311,15 +343,17 @@ class MonitoringService : Service(), LocationListener {
         return true
     }
 
-    private fun audioLoop(record: AudioRecord, readSamples: Int) {
+    private fun audioLoop(record: AudioRecord?, readSamples: Int) {
         val buffer = ShortArray(readSamples)
+        val synthetic = if (record == null) SyntheticSignal(sampleRate, BASE_OFFSET_DB) else null
         val weighting = AWeighting(sampleRate.toDouble())
         val chunkSeconds = readSamples.toDouble() / sampleRate
         val alpha = 1 - exp(-chunkSeconds / FAST_TAU_S)
         lastStoreTs = SystemClock.elapsedRealtime()
         try {
             while (isRecording) {
-                val n = record.read(buffer, 0, buffer.size)
+                val n = if (record != null) record.read(buffer, 0, buffer.size)
+                else { Thread.sleep(100); synthetic!!.fill(buffer) }
                 if (n <= 0) {
                     if (n < 0) Log.w(TAG, "AudioRecord.read error $n")
                     continue
@@ -332,9 +366,22 @@ class MonitoringService : Service(), LocationListener {
                 // ms == 0 means digital silence (mic muted / privacy toggle), not a real level
                 if (ms <= 0.0) continue
 
+                if (warmupChunks < WARMUP_CHUNKS) { warmupChunks++; continue }
+
                 fastMs = if (fastMs < 0) ms else fastMs + alpha * (ms - fastMs)
                 energySum += ms; energyCount++
                 intervalSum += ms; intervalChunks++
+
+                // per-second Leq/max; the session minimum comes from 1-s Leq (robust to blips)
+                val fastDb = toDb(fastMs)
+                if (fastDb > secPeakDb) secPeakDb = fastDb
+                secMsSum += ms; secChunks++
+                if (secChunks * chunkSeconds >= 0.999) {
+                    val l = toDb(secMsSum / secChunks)
+                    synchronized(secLeq) { secLeq += l; secMax += secPeakDb }
+                    if (sessionMin.isNaN() || l < sessionMin) sessionMin = l
+                    secMsSum = 0.0; secChunks = 0; secPeakDb = Float.NEGATIVE_INFINITY
+                }
 
                 val now = SystemClock.elapsedRealtime()
                 if (now - lastStoreTs >= STORE_INTERVAL_MS && intervalChunks > 0) {
@@ -351,7 +398,6 @@ class MonitoringService : Service(), LocationListener {
                 _clipping.postValue(clippedSinceEmit)
                 clippedSinceEmit = false
                 if (db > sessionPeak) sessionPeak = db
-                if (sessionMin.isNaN() || db < sessionMin) sessionMin = db
 
                 if (now - lastNotifyTs >= NOTIFY_INTERVAL_MS) {
                     lastNotifyTs = now
@@ -391,12 +437,46 @@ class MonitoringService : Service(), LocationListener {
         recordingThread = null
         runCatching { record?.release() }
 
+        finishSession()
         stopLocationUpdates()
         _isMonitoring.value = false
         _clipping.value = false
         latestLevel = Float.NaN
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf() // stays alive while the activity is still bound
+    }
+
+    private fun finishSession() {
+        val insert = sessionInsert ?: return
+        sessionInsert = null
+        val start = sessionStartTs
+        val end = System.currentTimeMillis()
+        val leq = sessionLeq
+        val min = sessionMin
+        val peak = sessionPeak
+        val loc = lastLocation
+        val timeline = synchronized(secLeq) {
+            if (secLeq.size >= 2) SessionTimeline.fromSeconds(start, secLeq.toList(), secMax.toList()) else null
+        }
+        persistScope.launch {
+            val dao = TorannDatabase.getInstance(applicationContext).sessionDao()
+            val id = insert.await()
+            if (end - start < 10_000L || leq.isNaN()) {
+                dao.delete(id) // too short to be meaningful
+            } else {
+                dao.update(
+                    Session(
+                        id = id, startTs = start, endTs = end, leq = leq,
+                        minDb = min.takeIf { !it.isNaN() }, peakDb = peak,
+                        latitude = loc?.latitude, longitude = loc?.longitude,
+                        timelineStepMs = timeline?.stepMs,
+                        timelineLeq = timeline?.let { SessionTimeline.encode(it.leq) },
+                        timelineMax = timeline?.let { SessionTimeline.encode(it.max) }
+                    )
+                )
+                _finishedSession.postValue(id)
+            }
+        }
     }
 
     private fun resetSession() {
@@ -408,6 +488,9 @@ class MonitoringService : Service(), LocationListener {
         intervalSum = 0.0
         intervalChunks = 0
         clippedSinceEmit = false
+        warmupChunks = 0
+        synchronized(secLeq) { secLeq.clear(); secMax.clear() }
+        secMsSum = 0.0; secChunks = 0; secPeakDb = Float.NEGATIVE_INFINITY
     }
 
     /** Resets peak/min/avg without interrupting capture. */

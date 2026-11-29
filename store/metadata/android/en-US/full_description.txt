@@ -1,0 +1,44 @@
+Torann (Irish for "noise") is a decibel meter and noise diary in one. Measure sound levels in dBA, note what's causing the noise, see when and where it's loudest, and export a clear log you can share.
+
+Whether it's construction next door, traffic and mopeds outside your window, a noisy neighbour or a loud workplace, Torann helps you understand the noise around you, and keep a record of it.
+
+<b>REAL-TIME SOUND LEVEL METER</b>
+• Live A-weighted readings (dBA) with standard "Fast" time weighting
+• Arc gauge, current noise level and everyday examples (quiet room, traffic, loud music…)
+• Session minimum, average (Leq) and peak
+• 30-second live waveform coloured by noise zone
+• Warning when the microphone input is overloaded
+• Keeps measuring in the background with a live notification
+
+<b>TAG WHAT YOU HEAR</b>
+• One-tap tags: construction, street noise, cars, mopeds & motorbikes, trucks & buses, people talking, music, neighbours, sirens, aircraft, trains & trams, dogs, machinery & AC, wind & rain
+• Create your own tags, like "leaf blower" or "bin lorry"
+• Add a short note. Each note is stamped with the time, level and location
+
+<b>NOISE HISTORY & INSIGHTS</b>
+• Today, 7-day and 30-day views with average, quietest and loudest levels
+• Timeline chart with min–max ranges and your notes in context; touch to inspect any moment
+• Daily rhythm: average level for every hour of the day, so you can see when it's loudest
+• Time spent in each noise zone, from quiet to very loud
+
+<b>NOISE MAP</b>
+• See loud and quiet places on a map, each spot labelled with its average level
+• Tap a spot for its range, what was heard there, and its day / evening / night profile
+
+<b>EXPORT YOUR NOISE LOG</b>
+• Export notes as CSV for Excel, Numbers or Google Sheets
+• Filter by period and by tag, e.g. only "construction"
+• Optionally include the measured levels around each note (Leq, max, min)
+• Share by email, messaging or cloud storage
+
+<b>CALIBRATION</b>
+Phone microphones differ, so readings are estimates out of the box. For better accuracy, hold your phone next to a reference sound level meter and adjust Torann's calibration offset until they match.
+
+<b>PRIVATE BY DESIGN</b>
+• No account, no ads, no analytics
+• Audio is analysed on your phone and never recorded or uploaded; only sound levels are saved
+• Your readings, notes and locations stay on your device unless you export them
+• Location is optional; without it, readings simply aren't placed on the map
+
+<b>GOOD TO KNOW</b>
+Torann is a helpful everyday tool, not a certified sound level meter. For legal or occupational measurements, use calibrated professional equipment. Very loud sounds can exceed what a phone microphone can capture.

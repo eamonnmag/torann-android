@@ -123,6 +123,15 @@ interface NoiseMeasurementDao {
     """)
     suspend fun getBucketCounts(lat: Double, lng: Double): List<BucketCount>
 
+    @Query("""
+        SELECT timestamp, decibelLevel FROM noise_measurements
+        WHERE timestamp BETWEEN :from AND :to AND decibelLevel > 0 ORDER BY timestamp
+    """)
+    suspend fun timeline(from: Long, to: Long): List<TimelinePoint>
+
+    @Query("SELECT timestamp, decibelLevel, latitude, longitude FROM noise_measurements WHERE decibelLevel > 0 ORDER BY timestamp")
+    suspend fun allForBackfill(): List<BackfillRow>
+
     @Query("SELECT decibelLevel FROM noise_measurements WHERE timestamp BETWEEN :from AND :to AND decibelLevel > 0")
     suspend fun levelsBetween(from: Long, to: Long): List<Float>
 
@@ -176,6 +185,8 @@ interface NoiseMeasurementDao {
     """)
     fun getBucketCountsSince(since: Long): Flow<List<BucketCount>>
 }
+
+data class BackfillRow(val timestamp: Long, val decibelLevel: Float, val latitude: Double?, val longitude: Double?)
 
 data class TimeBucket(
     val bucketStart: Long,

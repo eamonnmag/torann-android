@@ -15,6 +15,7 @@ android {
         versionCode 3
         versionName "1.2"
 
+        buildConfigField "boolean", "DEMO", "false"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -37,6 +38,14 @@ android {
     }
 
     buildTypes {
+        // Store-screenshot build: separate app id, sample data, synthetic audio.
+        demo {
+            initWith debug
+            applicationIdSuffix ".demo"
+            versionNameSuffix "-demo"
+            matchingFallbacks = ['debug']
+            buildConfigField "boolean", "DEMO", "true"
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

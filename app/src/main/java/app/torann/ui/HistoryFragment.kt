@@ -16,6 +16,7 @@ import app.torann.data.HourAvg
 import app.torann.data.RangeStats
 import app.torann.databinding.FragmentHistoryBinding
 import app.torann.ui.notes.ExportSheet
+import app.torann.ui.share.ShareSessionSheet
 import app.torann.ui.notes.NoteSheet
 import app.torann.ui.notes.NoteViews
 import app.torann.ui.notes.QuickTag
@@ -81,6 +82,7 @@ class HistoryFragment : Fragment() {
         val db = TorannDatabase.getInstance(requireContext())
         val dao = db.noiseMeasurementDao()
         val notesDao = db.annotationDao()
+        val sessionDao = db.sessionDao()
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -92,6 +94,9 @@ class HistoryFragment : Fragment() {
                 }
                 launch {
                     range.flatMapLatest { notesDao.since(it.since()) }.collect { notes -> renderNotes(notes) }
+                }
+                launch {
+                    range.flatMapLatest { sessionDao.recent(it.since(), 15) }.collect { renderSessions(it) }
                 }
                 launch {
                     range.flatMapLatest { r ->
@@ -109,6 +114,34 @@ class HistoryFragment : Fragment() {
                     }
                 }
             }
+        }
+    }
+
+    private fun renderSessions(sessions: List<app.torann.data.Session>) {
+        val b = _binding ?: return
+        val ctx = requireContext()
+        b.tvSessionsEmpty.visibility = if (sessions.isEmpty()) View.VISIBLE else View.GONE
+        b.sessionRows.removeAllViews()
+        val dateFmt = SimpleDateFormat("EEE d MMM · HH:mm", Locale.getDefault())
+        sessions.forEach { s ->
+            val row = app.torann.databinding.ItemSessionBinding.inflate(layoutInflater, b.sessionRows, false)
+            val peak = s.peakDb ?: 0f
+            val level = NoiseLevel.of(peak)
+            row.ivGlyph.setImageDrawable(LevelGlyphDrawable.forLevel(ctx, level, 20))
+            row.tvTitle.text = s.title ?: dateFmt.format(Date(s.startTs))
+            row.tvMeta.text = buildString {
+                if (s.title != null) append(dateFmt.format(Date(s.startTs))).append(" · ")
+                append(app.torann.ui.share.Exposure.formatDuration(s.durationMs / 3_600_000.0))
+                s.leq?.let { append(String.format(Locale.getDefault(), " · avg %.0f", it)) }
+                append(String.format(Locale.getDefault(), " · peak %.0f dBA", peak))
+            }
+            val open = View.OnClickListener {
+                if (childFragmentManager.findFragmentByTag(ShareSessionSheet.TAG) == null)
+                    ShareSessionSheet.forSession(s.id).show(childFragmentManager, ShareSessionSheet.TAG)
+            }
+            row.root.setOnClickListener(open)
+            row.btnShare.setOnClickListener(open)
+            b.sessionRows.addView(row.root)
         }
     }
 

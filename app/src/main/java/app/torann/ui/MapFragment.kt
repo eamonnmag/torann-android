@@ -162,9 +162,12 @@ class MapFragment : Fragment() {
         style.addLayer(SymbolLayer(LAYER_PINS, SOURCE_ID).withProperties(
             PropertyFactory.iconImage(Expression.get("icon")),
             PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
-            PropertyFactory.iconAllowOverlap(true),
-            PropertyFactory.iconIgnorePlacement(true),
-            PropertyFactory.symbolSortKey(Expression.get("avg"))
+            // Collision on: overlapping pins hide behind the louder one (lower sort
+            // key = placed first) and reappear as you zoom in.
+            PropertyFactory.iconAllowOverlap(false),
+            PropertyFactory.iconIgnorePlacement(false),
+            PropertyFactory.iconPadding(2f),
+            PropertyFactory.symbolSortKey(Expression.product(Expression.literal(-1), Expression.get("avg")))
         ))
     }
 
@@ -279,50 +282,109 @@ class MapFragment : Fragment() {
             renderNightDay(periods)
             Bars.renderZones(b.bucketRows, buckets)
 
-            b.locationDetailCard.visibility = View.VISIBLE
+            // Cap the card so the map (and the tapped pin) stays visible; content scrolls inside.
+            val card = b.locationDetailCard
+            card.layoutParams = card.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+            card.visibility = View.VISIBLE
+            card.post {
+                val max = (b.root.height * 0.58f).toInt()
+                if (card.height > max) card.layoutParams = card.layoutParams.apply { height = max }
+            }
             b.btnRecenter.visibility = View.GONE
         }
     }
 
-    /** Day / evening / night share as one segmented rounded bar plus legend. */
+    /**
+     * Day / evening / night: share of readings (segmented bar), then one row per
+     * period with its average and min–max range on a common dB scale, plus a
+     * one-line day-vs-night comparison.
+     */
     private fun renderNightDay(periods: List<PeriodStats>) {
         val ctx = requireContext()
         val container = binding.nightDayRow
         container.removeAllViews()
 
-        data class Part(val label: String, val count: Int, val color: Int)
+        data class Part(val key: String, val label: String, val hours: String, val color: Int)
         val parts = listOf(
-            Part("Day", periods.filter { it.period == "day" }.sumOf { it.count },
-                ContextCompat.getColor(ctx, R.color.period_day)),
-            Part("Evening", periods.filter { it.period == "evening" }.sumOf { it.count },
-                ContextCompat.getColor(ctx, R.color.period_evening)),
-            Part("Night", periods.filter { it.period == "night" }.sumOf { it.count },
-                ContextCompat.getColor(ctx, R.color.period_night))
+            Part("day", "Day", "06–18", ContextCompat.getColor(ctx, R.color.period_day)),
+            Part("evening", "Evening", "18–23", ContextCompat.getColor(ctx, R.color.period_evening)),
+            Part("night", "Night", "23–06", ContextCompat.getColor(ctx, R.color.period_night))
         )
-        val total = parts.sumOf { it.count }
+        val byKey = periods.associateBy { it.period }
+        val total = periods.sumOf { it.count }
 
+        // share of readings
         container.addView(
-            Bars.weightedBar(ctx, parts.map { it.count to it.color }, total, dp(10)).apply {
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(10))
+            Bars.weightedBar(ctx, parts.map { (byKey[it.key]?.count ?: 0) to it.color }, total, dp(8)).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(8))
+                    .apply { bottomMargin = dp(12) }
             }
         )
-        val legend = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(8) }
-        }
-        parts.forEach { p ->
-            val pct = if (total > 0) 100f * p.count / total else 0f
-            legend.addView(TextView(ctx).apply {
-                text = String.format(Locale.getDefault(), "● %s %.0f%%", p.label, pct)
+
+        parts.forEach { part ->
+            val st = byKey[part.key]
+            val row = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(12) }
+                alpha = if (st == null) 0.45f else 1f
+            }
+            // label + hours + share
+            row.addView(TextView(ctx).apply {
+                val share = if (st != null && total > 0) String.format(Locale.getDefault(), " · %.0f%%", 100f * st.count / total) else ""
+                text = "● ${part.label}\n${part.hours}$share"
                 TextViewCompat.setTextAppearance(this, com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
-                setTextColor(p.color)
-                gravity = Gravity.START
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
+                val sp = android.text.SpannableString(text)
+                sp.setSpan(android.text.style.ForegroundColorSpan(part.color), 0, 1, 0)
+                sp.setSpan(android.text.style.ForegroundColorSpan(ContextCompat.getColor(ctx, R.color.text_primary)),
+                    2, 2 + part.label.length, 0)
+                text = sp
+                layoutParams = LinearLayout.LayoutParams(dp(96), LinearLayout.LayoutParams.WRAP_CONTENT)
             })
+            // range strip
+            row.addView(app.torann.ui.widget.RangeStripView(ctx).apply {
+                if (st != null) set(st.minDb, st.avgDb, st.maxDb, ContextCompat.getColor(ctx, NoiseLevel.of(st.avgDb).color))
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    .apply { marginEnd = dp(12) }
+            })
+            // average + range
+            row.addView(TextView(ctx).apply {
+                text = if (st == null) "no data" else String.format(
+                    Locale.getDefault(), "%.0f dB\n%.0f–%.0f", st.avgDb, st.minDb, st.maxDb
+                )
+                gravity = Gravity.END
+                TextViewCompat.setTextAppearance(this, com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
+                setTextColor(ContextCompat.getColor(ctx, R.color.text_tertiary))
+                if (st != null) {
+                    val sp = android.text.SpannableString(text)
+                    val end = text.indexOf('\n')
+                    sp.setSpan(android.text.style.ForegroundColorSpan(ContextCompat.getColor(ctx, NoiseLevel.of(st.avgDb).color)), 0, end, 0)
+                    sp.setSpan(android.text.style.RelativeSizeSpan(1.25f), 0, end, 0)
+                    text = sp
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(64), LinearLayout.LayoutParams.WRAP_CONTENT)
+            })
+            container.addView(row)
         }
-        container.addView(legend)
+
+        // scale caption + comparison
+        val day = byKey["day"]; val night = byKey["night"]
+        val compare = if (day != null && night != null) {
+            val diff = day.avgDb - night.avgDb
+            when {
+                diff >= 1f -> String.format(Locale.getDefault(), "Nights are %.0f dB quieter than days on average.", diff)
+                diff <= -1f -> String.format(Locale.getDefault(), "Nights are %.0f dB louder than days on average.", -diff)
+                else -> "Nights are about as loud as days."
+            }
+        } else null
+        container.addView(TextView(ctx).apply {
+            text = listOfNotNull(compare, "Bars show min–max on a 30–100 dB scale; dot = average.").joinToString("\n")
+            TextViewCompat.setTextAppearance(this, com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+            setTextColor(ContextCompat.getColor(ctx, R.color.text_tertiary))
+        })
     }
 
     // ---------------------------------------------------------------- lifecycle

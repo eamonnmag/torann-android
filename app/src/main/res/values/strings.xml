@@ -40,7 +40,7 @@
     <string name="map_style_error">Couldn\'t load map tiles. Check your connection.</string>
     <string name="spot_title">This spot</string>
     <string name="db_range_label">dB range (min–max)</string>
-    <string name="day_night_title">Day · evening · night</string>
+    <string name="day_night_title">Day · evening · night levels</string>
     <string name="notification_channel">Noise monitoring</string>
     <string name="notification_channel_desc">Shown while the microphone is measuring sound</string>
     <string name="notification_title">Measuring sound</string>
@@ -97,4 +97,23 @@
     <string name="export_none">No notes match</string>
     <string name="export_failed">Export failed</string>
     <string name="export_subject">Torann notes</string>
+    <string name="share_title">Share session</string>
+    <string name="share_preview">Preview of the share image</string>
+    <string name="share_name_hint">Name this moment</string>
+    <string name="share_name_placeholder">e.g. Concert at 3Arena</string>
+    <string name="share_post">Post 4:5</string>
+    <string name="share_story">Story 9:16</string>
+    <string name="share_place">Show place name</string>
+    <string name="share_place_sub">Town or area only — never exact coordinates</string>
+    <string name="share_place_none">No place name available for this session</string>
+    <string name="share_save">Save</string>
+    <string name="share_button">Share</string>
+    <string name="share_saved">Saved to Pictures/Torann</string>
+    <string name="share_failed">Couldn\'t create the image</string>
+    <string name="share_text">Measured with Torann</string>
+    <string name="share_default_title">Sound session</string>
+    <string name="session_saved">Session saved</string>
+    <string name="sessions_title">Sessions</string>
+    <string name="sessions_sub">Your recordings · tap to share as an image</string>
+    <string name="sessions_empty">No recordings in this period yet.</string>
 </resources>

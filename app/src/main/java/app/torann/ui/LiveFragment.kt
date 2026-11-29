@@ -20,6 +20,7 @@ import app.torann.data.MonitoringService
 import app.torann.data.RangeStats
 import app.torann.databinding.FragmentLiveBinding
 import app.torann.ui.notes.NoteSheet
+import app.torann.ui.share.ShareSessionSheet
 import app.torann.ui.widget.LevelGlyphDrawable
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -35,6 +36,8 @@ class LiveFragment : Fragment() {
     private var monitoring = false
     private var todayStats: RangeStats? = null
     private var lastLevel: NoiseLevel? = null
+    private var lastOfferedSession: Long? = null
+    private var justStopped = false
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -105,6 +108,7 @@ class LiveFragment : Fragment() {
         if (_binding == null) return
         svc.currentDecibel.observe(viewLifecycleOwner) { db -> onReading(svc, db) }
         svc.isMonitoring.observe(viewLifecycleOwner) { active -> renderMonitoring(active) }
+        svc.finishedSession.observe(viewLifecycleOwner) { id -> onSessionFinished(id) }
         svc.clipping.observe(viewLifecycleOwner) { clip ->
             val b = _binding ?: return@observe
             if (!monitoring) return@observe
@@ -125,9 +129,28 @@ class LiveFragment : Fragment() {
         }
     }
 
+    /** After Stop: offer to share the session (once per session id). */
+    private fun onSessionFinished(id: Long) {
+        if (id == lastOfferedSession) return
+        val first = lastOfferedSession == null
+        lastOfferedSession = id
+        if (first && !justStopped) return // stale value replayed when the view was (re)created
+        justStopped = false
+        val root = view ?: return
+        com.google.android.material.snackbar.Snackbar.make(root, R.string.session_saved, 6000)
+            .setAnchorView(requireActivity().findViewById(R.id.navCard))
+            .setAction(R.string.share_button) {
+                if (childFragmentManager.findFragmentByTag(ShareSessionSheet.TAG) == null)
+                    ShareSessionSheet.forSession(id).show(childFragmentManager, ShareSessionSheet.TAG)
+            }
+            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.brand_sky))
+            .show()
+    }
+
     private fun onToggle() {
         val svc = ServiceConnectionManager.service
         if (svc?.isMonitoring?.value == true) {
+            justStopped = true
             svc.stopMonitoring()
             return
         }

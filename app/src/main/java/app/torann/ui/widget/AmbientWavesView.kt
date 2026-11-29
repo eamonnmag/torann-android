@@ -96,8 +96,8 @@ class AmbientWavesView @JvmOverloads constructor(
         canvas.drawCircle(cx, cy, glowR, glowPaint)
 
         // waves (lens envelope: zero at both edges, like the icon)
-        val baseAmp = h * (0.10f + 0.20f * energy)
-        val alpha = (60 + 120 * energy).toInt()
+        val baseAmp = h * (0.10f + 0.12f * energy)
+        val alpha = (60 + 45 * energy).toInt()
         val steps = 64
         waves.forEach { wv ->
             path.reset()

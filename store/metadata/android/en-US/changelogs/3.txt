@@ -1,0 +1,6 @@
+New name, new look: Torann (Irish for noise).
+• Notes: tag what you hear, or create your own tags
+• Export notes as CSV, filtered by tag
+• A-weighted (dBA) readings and calibration
+• Daily rhythm chart, noise map with sources
+• Fixes for map tiles, 16 KB devices and an app-not-responding issue

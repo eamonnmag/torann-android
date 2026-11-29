@@ -80,10 +80,10 @@ object Bars {
                 setCompoundDrawablesRelative(g, null, null, null)
                 compoundDrawablePadding = ctx.dp(4)
                 gravity = Gravity.CENTER_VERTICAL
-                layoutParams = if (short) LinearLayout.LayoutParams(
+                // natural width + spacing; weighted columns made long labels collide
+                layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { if (i > 0) marginStart = ctx.dp(10) }
-                else LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                ).apply { if (i > 0) marginStart = ctx.dp(if (short) 10 else 12) }
             })
         }
     }
