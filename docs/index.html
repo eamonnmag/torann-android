@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torann — Decibel meter &amp; noise diary for Android</title>
+<meta name="description" content="Torann (Irish for “noise”) measures sound in dBA, lets you tag what you hear, shows when and where it’s loudest, and shares beautiful session cards. No account, no ads, no tracking.">
+<meta name="theme-color" content="#0e171d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torann — Decibel meter &amp; noise diary">
+<meta property="og:description" content="Measure noise in dBA, tag what you hear, map loud spots and share beautiful session cards.">
+<meta property="og:image" content="https://eamonnmag.github.io/torann-android/assets/img/og-image.png">
+<meta property="og:url" content="https://eamonnmag.github.io/torann-android/">
+<link rel="canonical" href="https://eamonnmag.github.io/torann-android/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Torann","operatingSystem":"Android 7.0+","applicationCategory":"UtilitiesApplication","description":"Decibel meter and noise diary: measure sound in dBA, tag noise sources, see history and a noise map, and share session cards."}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="40" height="30">Torann</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#share">Share</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=app.torann">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Torann · Irish for “noise”</div>
+      <h1>Know how loud it <span class="grad">really&nbsp;is.</span></h1>
+      <p class="lead">A decibel meter and noise diary for your phone. Measure sound in dBA, note what’s making it, see when and where it’s loudest — and share a beautiful summary of any moment.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.torann"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Get it on Google Play</a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+      <p class="fine">Android 7.0 or newer · No account · No ads · No tracking</p>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone front"><img src="assets/img/live.webp" alt="" width="600" height="1067" fetchpriority="high"></div>
+      <div class="phone back"><img src="assets/img/map2.webp" alt="" width="600" height="1067" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="scale" role="list" aria-label="Noise levels"><div class="level reveal"><svg class="glyph" viewBox="0 0 30 26" aria-hidden="true"><rect x="0.0" y="17.68" width="4.4" height="8.32" rx="2.2" fill="#6cd4be"/><rect x="6.3" y="13.26" width="4.4" height="12.74" rx="2.2" fill="#2b3f4b"/><rect x="12.6" y="8.84" width="4.4" height="17.16" rx="2.2" fill="#2b3f4b"/><rect x="18.9" y="4.42" width="4.4" height="21.58" rx="2.2" fill="#2b3f4b"/><rect x="25.2" y="0.00" width="4.4" height="26.00" rx="2.2" fill="#2b3f4b"/></svg><b>Quiet</b><span>Under 40 dB</span><small>Library, quiet room</small></div><div class="level reveal"><svg class="glyph" viewBox="0 0 30 26" aria-hidden="true"><rect x="0.0" y="17.68" width="4.4" height="8.32" rx="2.2" fill="#5dade2"/><rect x="6.3" y="13.26" width="4.4" height="12.74" rx="2.2" fill="#5dade2"/><rect x="12.6" y="8.84" width="4.4" height="17.16" rx="2.2" fill="#2b3f4b"/><rect x="18.9" y="4.42" width="4.4" height="21.58" rx="2.2" fill="#2b3f4b"/><rect x="25.2" y="0.00" width="4.4" height="26.00" rx="2.2" fill="#2b3f4b"/></svg><b>Moderate</b><span>40–59 dB</span><small>Conversation, office</small></div><div class="level reveal"><svg class="glyph" viewBox="0 0 30 26" aria-hidden="true"><rect x="0.0" y="17.68" width="4.4" height="8.32" rx="2.2" fill="#f5b754"/><rect x="6.3" y="13.26" width="4.4" height="12.74" rx="2.2" fill="#f5b754"/><rect x="12.6" y="8.84" width="4.4" height="17.16" rx="2.2" fill="#f5b754"/><rect x="18.9" y="4.42" width="4.4" height="21.58" rx="2.2" fill="#2b3f4b"/><rect x="25.2" y="0.00" width="4.4" height="26.00" rx="2.2" fill="#2b3f4b"/></svg><b>Busy</b><span>60–74 dB</span><small>Busy restaurant, traffic</small></div><div class="level reveal"><svg class="glyph" viewBox="0 0 30 26" aria-hidden="true"><rect x="0.0" y="17.68" width="4.4" height="8.32" rx="2.2" fill="#f08a4b"/><rect x="6.3" y="13.26" width="4.4" height="12.74" rx="2.2" fill="#f08a4b"/><rect x="12.6" y="8.84" width="4.4" height="17.16" rx="2.2" fill="#f08a4b"/><rect x="18.9" y="4.42" width="4.4" height="21.58" rx="2.2" fill="#f08a4b"/><rect x="25.2" y="0.00" width="4.4" height="26.00" rx="2.2" fill="#2b3f4b"/></svg><b>Loud</b><span>75–89 dB</span><small>Heavy traffic, loud music</small></div><div class="level reveal"><svg class="glyph" viewBox="0 0 30 26" aria-hidden="true"><rect x="0.0" y="17.68" width="4.4" height="8.32" rx="2.2" fill="#e8575a"/><rect x="6.3" y="13.26" width="4.4" height="12.74" rx="2.2" fill="#e8575a"/><rect x="12.6" y="8.84" width="4.4" height="17.16" rx="2.2" fill="#e8575a"/><rect x="18.9" y="4.42" width="4.4" height="21.58" rx="2.2" fill="#e8575a"/><rect x="25.2" y="0.00" width="4.4" height="26.00" rx="2.2" fill="#e8575a"/></svg><b>Very loud</b><span>90+ dB</span><small>Concerts, power tools</small></div></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Everything in one place</div>
+      <h2>From a single reading to the full picture.</h2>
+      <p class="lead">Torann pairs an honest sound level meter with a diary, a timeline and a map, so you can understand the noise around you — and keep a record of it.</p>
+    </div>
+    <div class="features">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a9 9 0 0 0-9 9h2a7 7 0 0 1 14 0h2a9 9 0 0 0-9-9zm4.2 4.4-4.9 4.2a1.6 1.6 0 1 0 2.2 2.2l3.9-5.1-1.2-1.3z" fill="currentColor"/></svg></div><h3>Live dBA meter</h3><p>A-weighted readings with standard Fast time weighting, session min, average (Leq) and peak, and a live waveform.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 12.6 11.4 3.4A2 2 0 0 0 10 3H4a1 1 0 0 0-1 1v6c0 .5.2 1 .6 1.4l9.2 9.2a2 2 0 0 0 2.8 0l5-5a2 2 0 0 0 0-2.8zM7.5 9A1.5 1.5 0 1 1 7.5 6a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg></div><h3>Tag what you hear</h3><p>Construction, traffic, mopeds, neighbours, music, sirens — or your own tags and a note, stamped with time, level and place.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z" fill="currentColor"/></svg></div><h3>History &amp; rhythm</h3><p>Averages, peaks and plain-language insights, a timeline with your notes, and the loudest hours of your day.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" fill="currentColor"/></svg></div><h3>Noise map</h3><p>Loud and quiet places at a glance, with what was heard there and how day, evening and night compare.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8A3 3 0 0 0 3 12a3 3 0 0 0 5 2.2l7.1 4.2c-.1.2-.1.4-.1.6a2.9 2.9 0 1 0 3-2.9z" fill="currentColor"/></svg></div><h3>Share a session</h3><p>Turn a concert, a race or a building site into a striking image with the peak, timeline and your daily noise dose.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor"/></svg></div><h3>Export your log</h3><p>A clean CSV of your notes — filtered by tag, with the measured levels around each one — ready to send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="showcase reveal">
+      <div class="media">
+        <div class="phone"><img src="assets/img/live.webp" alt="Live screen showing 62 dBA, Busy, with session min, average and peak" width="600" height="1067" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="eyebrow">Measure</div>
+        <h2>A meter that tells you what the number means.</h2>
+        <p class="lead">Every reading comes with a level — quiet to very loud — and an everyday comparison, so 62&nbsp;dBA becomes “busy restaurant, traffic”.</p>
+        <ul class="ticks">
+          <li>A-weighted (dBA) with Fast time weighting, like a sound level meter</li>
+          <li>Keeps measuring in the background with a live notification</li>
+          <li>Warns you when the microphone is overloaded</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="showcase flip reveal">
+      <div class="media">
+        <div class="phone"><img src="assets/img/note.webp" alt="Note sheet with quick tags such as construction and trucks" width="600" height="1067" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="eyebrow">Tag</div>
+        <h2>Notes that remember what you heard.</h2>
+        <p class="lead">One tap to tag the source. Each note captures the level, the time and the place, and shows up on your timeline and map.</p>
+        <ul class="ticks">
+          <li>14 quick tags from construction to aircraft</li>
+          <li>Your own tags, like “leaf blower” or “bin lorry”</li>
+          <li>Export only what matters — e.g. every construction note</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="showcase reveal">
+      <div class="media">
+        <div class="phone"><img src="assets/img/hist1.webp" alt="History with a 54 dBA average and insights" width="600" height="1067" loading="lazy"></div>
+        <div class="phone"><img src="assets/img/rhythm.webp" alt="Daily rhythm clock and time in each noise zone" width="600" height="1067" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="eyebrow">Understand</div>
+        <h2>See the pattern, not just the peak.</h2>
+        <p class="lead">Your history turns readings into answers: when it’s loudest, how much time you spend in each zone, and how today compares with the week.</p>
+        <ul class="ticks">
+          <li>Timeline with min–max ranges and your notes in context</li>
+          <li>Daily rhythm: the average for every hour of the day</li>
+          <li>Map spots split into day, evening and night</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap">
+    <div class="showcase flip reveal">
+      <div class="media cards">
+        <img class="post" src="assets/img/sharecard-post.webp" alt="Share card for a concert: peak 105 dBA, average 96, timeline and 367% of a daily noise dose" width="760" height="950" loading="lazy">
+        <img class="story" src="assets/img/sharecard-story.webp" alt="The same session as a 9:16 story" width="560" height="996" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow">Share</div>
+        <h2>Loud nights deserve a souvenir.</h2>
+        <p class="lead">After a concert, a race or a festival, share one image that says it all: the peak, your average, a timeline of the night and the time spent in each zone — as a post or a story.</p>
+        <div class="dose">Each card also shows your <b>noise dose</b>, using the NIOSH recommended limit of 85&nbsp;dBA for 8&nbsp;hours, with the allowed time halving for every 3&nbsp;dB louder. Place names are off by default and never exact.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap duo">
+    <div class="panel honest reveal">
+      <div class="eyebrow">Honest numbers</div>
+      <h2>Accurate where it can be. Clear where it can’t.</h2>
+      <p>Torann uses an unprocessed microphone path where available, A-weighting and standard time weighting. Phone microphones still differ, so you can calibrate against a reference meter, and Torann tells you when the input is overloaded. It’s a great everyday tool — not a certified instrument.</p>
+    </div>
+    <div class="panel private reveal">
+      <div class="eyebrow">Private by design</div>
+      <h2>Your sound stays on your phone.</h2>
+      <p>Audio is analysed on the device and never recorded or uploaded. Readings, notes and places stay with you unless you export them. No account, no ads, no analytics — and this website doesn’t track you either.</p>
+      <p style="margin-top:14px"><a href="privacy.html">Read the privacy policy →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">FAQ</div><h2>Good questions.</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>How accurate is it?</summary><p>Out of the box, readings are good estimates for comparing places and times. For absolute accuracy, hold your phone next to a reference sound level meter (A-weighting, Fast) and set Torann’s calibration offset until they match. Very loud sounds can exceed what a phone microphone can capture; Torann warns you when that happens.</p></details>
+      <details class="reveal"><summary>Does Torann record my conversations?</summary><p>No. Audio is turned into sound levels on your phone in real time. Nothing is recorded, saved or uploaded — only the numbers.</p></details>
+      <details class="reveal"><summary>Does it keep measuring when the screen is off?</summary><p>Yes. Once you tap Start, Torann keeps measuring in the background with a notification showing the live level, until you tap Stop.</p></details>
+      <details class="reveal"><summary>What is dBA and Leq?</summary><p>dBA is a sound level weighted to match how human hearing responds to different frequencies. Leq is the energy-averaged level over a period — the standard way to express an “average” noise level, because loud moments count more than quiet ones.</p></details>
+      <details class="reveal"><summary>What does the noise dose mean?</summary><p>It compares your session with the NIOSH recommended exposure limit: 85 dBA for 8 hours per day, with the allowed time halving for every 3 dB louder. At 100 dBA that’s 15 minutes. It’s guidance for awareness, not medical advice.</p></details>
+      <details class="reveal"><summary>Can I use it for a noise complaint?</summary><p>Torann gives you a clear, timestamped log with notes and levels that you can export as CSV. For legal proceedings, authorities may require measurements from certified equipment.</p></details>
+      <details class="reveal"><summary>Why the name?</summary><p><em>Torann</em> is the Irish word for noise.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="closing reveal">
+      <img src="assets/img/favicon.svg" alt="" width="96" height="96">
+      <h2>Hear the world in numbers.</h2>
+      <p class="lead">Torann is free of accounts, ads and tracking — just you and the sound around you.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.torann"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Torann · <em>torann</em> (Irish): noise</div>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="#faq">FAQ</a><a href="https://play.google.com/store/apps/details?id=app.torann">Google Play</a></nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
