@@ -1,0 +1,20 @@
+{
+ "name": "Torann \u2014 Decibel meter & noise diary",
+ "short_name": "Torann",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#0e171d",
+ "theme_color": "#0e171d",
+ "icons": [
+  {
+   "src": "assets/img/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "assets/img/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -3,22 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Torann — Decibel meter &amp; noise diary for Android</title>
-<meta name="description" content="Torann (Irish for “noise”) measures sound in dBA, lets you tag what you hear, shows when and where it’s loudest, and shares beautiful session cards. No account, no ads, no tracking.">
+<title>Torann — Decibel Meter &amp; Noise Diary for Android</title>
+<meta name="description" content="Decibel meter &amp; noise diary for Android. Measure sound in dBA, tag what you hear, map loud spots and share session cards. No account, ads or tracking.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://eamonnmag.github.io/torann-android/">
+<meta name="application-name" content="Torann">
+<meta name="apple-mobile-web-app-title" content="Torann">
 <meta name="theme-color" content="#0e171d">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+
+<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Torann — Decibel meter &amp; noise diary">
-<meta property="og:description" content="Measure noise in dBA, tag what you hear, map loud spots and share beautiful session cards.">
-<meta property="og:image" content="https://eamonnmag.github.io/torann-android/assets/img/og-image.png">
+<meta property="og:site_name" content="Torann">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://eamonnmag.github.io/torann-android/">
-<link rel="canonical" href="https://eamonnmag.github.io/torann-android/">
+<meta property="og:title" content="Torann — Decibel Meter &amp; Noise Diary for Android">
+<meta property="og:description" content="Decibel meter &amp; noise diary for Android. Measure sound in dBA, tag what you hear, map loud spots and share session cards. No account, ads or tracking.">
+<meta property="og:image" content="https://eamonnmag.github.io/torann-android/assets/img/og-image.png">
+<meta property="og:image:secure_url" content="https://eamonnmag.github.io/torann-android/assets/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Torann app showing a live reading of 62 dBA (Busy) next to a concert share card, with the headline “Know how loud it really is.”">
+
+<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Torann — Decibel Meter &amp; Noise Diary for Android">
+<meta name="twitter:description" content="Decibel meter &amp; noise diary for Android. Measure sound in dBA, tag what you hear, map loud spots and share session cards. No account, ads or tracking.">
+<meta name="twitter:image" content="https://eamonnmag.github.io/torann-android/assets/img/og-image.png">
+<meta name="twitter:image:alt" content="Torann app showing a live reading of 62 dBA (Busy) next to a concert share card, with the headline “Know how loud it really is.”">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Torann","operatingSystem":"Android 7.0+","applicationCategory":"UtilitiesApplication","description":"Decibel meter and noise diary: measure sound in dBA, tag noise sources, see history and a noise map, and share session cards."}
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Torann",
+ "alternateName": "Torann: Decibel & Noise Meter",
+ "url": "https://eamonnmag.github.io/torann-android/",
+ "image": "https://eamonnmag.github.io/torann-android/assets/img/og-image.png",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Android 7.0 or later",
+ "inLanguage": "en",
+ "installUrl": "https://play.google.com/store/apps/details?id=app.torann",
+ "description": "Decibel meter & noise diary for Android. Measure sound in dBA, tag what you hear, map loud spots and share session cards. No account, ads or tracking.",
+ "featureList": [
+  "A-weighted (dBA) sound level meter with Fast time weighting",
+  "Session minimum, average (Leq) and peak",
+  "Notes with quick tags and custom tags",
+  "History, daily rhythm and time in each noise zone",
+  "Noise map with day, evening and night breakdown",
+  "Shareable session images with noise dose",
+  "CSV export filtered by tag",
+  "Calibration offset"
+ ],
+ "screenshot": [
+  "https://eamonnmag.github.io/torann-android/assets/img/live.webp",
+  "https://eamonnmag.github.io/torann-android/assets/img/note.webp",
+  "https://eamonnmag.github.io/torann-android/assets/img/hist1.webp",
+  "https://eamonnmag.github.io/torann-android/assets/img/rhythm.webp",
+  "https://eamonnmag.github.io/torann-android/assets/img/map2.webp"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "Torann",
+ "url": "https://eamonnmag.github.io/torann-android/",
+ "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How accurate is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Out of the box, readings are good estimates for comparing places and times. For absolute accuracy, hold your phone next to a reference sound level meter (A-weighting, Fast) and set Torann’s calibration offset until they match. Very loud sounds can exceed what a phone microphone can capture; Torann warns you when that happens."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Torann record my conversations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Audio is turned into sound levels on your phone in real time. Nothing is recorded, saved or uploaded — only the numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it keep measuring when the screen is off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Once you tap Start, Torann keeps measuring in the background with a notification showing the live level, until you tap Stop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is dBA and Leq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "dBA is a sound level weighted to match how human hearing responds to different frequencies. Leq is the energy-averaged level over a period — the standard way to express an “average” noise level, because loud moments count more than quiet ones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the noise dose mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It compares your session with the NIOSH recommended exposure limit: 85 dBA for 8 hours per day, with the allowed time halving for every 3 dB louder. At 100 dBA that’s 15 minutes. It’s guidance for awareness, not medical advice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it for a noise complaint?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Torann gives you a clear, timestamped log with notes and levels that you can export as CSV. For legal proceedings, authorities may require measurements from certified equipment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why the name?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Torann is the Irish word for noise."
+   }
+  }
+ ]
+}
 </script>
 </head>
 <body>
