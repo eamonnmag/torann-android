@@ -33,13 +33,22 @@ TEXT = (236, 243, 247)
 TEXT2 = (157, 179, 191)
 OUTLINE = (52, 80, 94)
 
-# Icon geometry (same paths as res/drawable/ic_launcher_foreground.xml, 108-unit canvas)
-ICON_PATHS = [
-    ("M26,54 C34,62 44,73.5 58,73.5 C70,73.5 78,62 82,54", "#2350A0"),
-    ("M26,54 C30,50 34,46 39,46 C48,46 54,58 64,58 C72,58 78,56 82,54", "#3B82C4"),
-    ("M26,54 C36,56 44,34.5 58,34.5 C70,34.5 78,46 82,54", "#5DADE2"),
-    ("M26,55 C38,60 48,46 62,46 C72,46 78,50 82,54", "#6CD4BE"),
-]
+# ---- master logo (store/brand/logo.svg) ----
+import re as _re
+_LOGO = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "logo.svg")).read()
+LOGO_BG = _re.search(r'<rect[^>]*fill="(#[0-9A-Fa-f]{6})"', _LOGO).group(1)
+LOGO_PATHS = _re.findall(r'<path d="([^"]+)" fill="(#[0-9A-Fa-f]{6})"', _LOGO)
+LOGO_BOX = (86.2, 205.9, 520.0, 279.2)  # x, y, w, h of the mark in the 692-unit canvas
+LOGO_WAVES = [(51, 208, 183), (176, 178, 179), (252, 143, 0), (227, 234, 237)]  # green, silver, orange, white
+
+def logo_svg(size, scale_frac=0.72, background=True):
+    """Square SVG of the mark; the mark spans scale_frac of the width."""
+    x, y, w, h = LOGO_BOX
+    k = size * scale_frac / w
+    body = "".join(f'<path d="{d}" fill="{c}"/>' for d, c in LOGO_PATHS)
+    bg = f'<rect width="{size}" height="{size}" fill="{LOGO_BG}"/>' if background else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{bg}'
+            f'<g transform="translate({size/2} {size/2}) scale({k}) translate({-(x + w/2)} {-(y + h/2)})">{body}</g></svg>')
 
 
 def font(size, weight=400):
@@ -64,7 +73,7 @@ def draw_waves(img, cx0, cx1, cy, amp, width, alpha, phase=0.0, ss=3):
     w, h = img.size
     layer = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    waves = [(DEEP, 1.0, 1.00, 0.0), (BLUE, 1.5, 0.70, 1.3), (SKY, 1.0, -0.95, 2.1), (TEAL, 1.6, 0.55, 0.6)]
+    waves = [(LOGO_WAVES[0], 1.0, 1.00, 0.0), (LOGO_WAVES[1], 1.5, 0.70, 1.3), (LOGO_WAVES[2], 1.0, -0.95, 2.1), (LOGO_WAVES[3], 1.6, 0.55, 0.6)]
     for color, cycles, a, ph in waves:
         pts = []
         for i in range(181):
@@ -86,14 +95,7 @@ def radial_glow(img, cx, cy, r, color, alpha):
 
 
 def icon_svg(size, scale_frac=0.72, background=True):
-    s = size * scale_frac / 56.0  # content spans x 26..82 (56 units)
-    paths = "".join(
-        f'<path d="{d}" fill="none" stroke="{c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
-        for d, c in ICON_PATHS
-    )
-    bg = f'<rect width="{size}" height="{size}" fill="#1B2830"/>' if background else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{bg}'
-            f'<g transform="translate({size/2} {size/2}) scale({s}) translate(-54 -54)">{paths}</g></svg>')
+    return logo_svg(size, scale_frac, background)
 
 
 def render_svg(svg, path, size):
@@ -121,7 +123,7 @@ def make_feature_graphic():
     os.remove(mark_path)
 
     d = ImageDraw.Draw(img)
-    img.paste(mark, (40, 70), mark)
+    img.paste(mark, (40, 40), mark)
     d.text((70, 250), "Torann", font=font(104, 700), fill=TEXT)
     d.text((74, 372), "Measure, tag and map", font=font(36, 500), fill=TEXT2)
     d.text((74, 416), "the noise around you", font=font(36, 500), fill=TEXT2)

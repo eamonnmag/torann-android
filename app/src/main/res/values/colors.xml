@@ -4,7 +4,13 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Brand palette (sampled from the app icon) -->
-    <color name="brand_navy">#FF1B2830</color>
+    <color name="brand_navy">#FF162930</color>
+
+    <!-- Logo palette (store/brand/logo.svg): Irish tricolour waves -->
+    <color name="logo_orange">#FFFC8F00</color>
+    <color name="logo_white">#FFE3EAED</color>
+    <color name="logo_silver">#FFB0B2B3</color>
+    <color name="logo_green">#FF33D0B7</color>
     <color name="brand_sky">#FF5DADE2</color>
     <color name="brand_blue">#FF3B82C4</color>
     <color name="brand_deep">#FF2350A0</color>

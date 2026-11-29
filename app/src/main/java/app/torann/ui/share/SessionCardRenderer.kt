@@ -393,7 +393,7 @@ class SessionCardRenderer(private val ctx: Context) {
 
     /** Four lens-shaped waves, like the app icon. */
     private fun drawWaves(cv: Canvas, x0: Float, x1: Float, cy: Float, amp: Float, alpha: Int) {
-        val cols = intArrayOf(c(R.color.brand_deep), c(R.color.brand_blue), c(R.color.brand_sky), c(R.color.brand_teal))
+        val cols = intArrayOf(c(R.color.logo_green), c(R.color.logo_silver), c(R.color.logo_orange), c(R.color.logo_white))
         val spec = arrayOf(floatArrayOf(1f, 1f, 0f), floatArrayOf(1.5f, 0.7f, 1.3f), floatArrayOf(1f, -0.95f, 2.1f), floatArrayOf(1.6f, 0.55f, 0.6f))
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 5f; strokeCap = Paint.Cap.ROUND }
         spec.forEachIndexed { i, (cycles, a, ph) ->
@@ -409,19 +409,9 @@ class SessionCardRenderer(private val ctx: Context) {
         }
     }
 
-    /** The app icon's four-wave mark, [size] wide, top-left at (x, y). */
+    /** The logo mark, [size] wide, vertically centred on the old 48-unit-tall box at (x, y). */
     private fun drawMark(cv: Canvas, x: Float, y: Float, size: Float) {
-        val s = size / 56f
-        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE; strokeWidth = 2.8f * s; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
-        }
-        fun X(v: Float) = x + (v - 26f) * s
-        fun Y(v: Float) = y + (v - 34.5f) * s
-        val deep = Path().apply { moveTo(X(26f), Y(54f)); cubicTo(X(34f), Y(62f), X(44f), Y(73.5f), X(58f), Y(73.5f)); cubicTo(X(70f), Y(73.5f), X(78f), Y(62f), X(82f), Y(54f)) }
-        val mid = Path().apply { moveTo(X(26f), Y(54f)); cubicTo(X(30f), Y(50f), X(34f), Y(46f), X(39f), Y(46f)); cubicTo(X(48f), Y(46f), X(54f), Y(58f), X(64f), Y(58f)); cubicTo(X(72f), Y(58f), X(78f), Y(56f), X(82f), Y(54f)) }
-        val sky = Path().apply { moveTo(X(26f), Y(54f)); cubicTo(X(36f), Y(56f), X(44f), Y(34.5f), X(58f), Y(34.5f)); cubicTo(X(70f), Y(34.5f), X(78f), Y(46f), X(82f), Y(54f)) }
-        val teal = Path().apply { moveTo(X(26f), Y(55f)); cubicTo(X(38f), Y(60f), X(48f), Y(46f), X(62f), Y(46f)); cubicTo(X(72f), Y(46f), X(78f), Y(50f), X(82f), Y(54f)) }
-        listOf(deep to R.color.brand_deep, mid to R.color.brand_blue, sky to R.color.brand_sky, teal to R.color.brand_teal)
-            .forEach { (path, col) -> p.color = c(col); cv.drawPath(path, p) }
+        val h = app.torann.ui.BrandMark.heightFor(size)
+        app.torann.ui.BrandMark.draw(cv, x, y + (size * 0.7f - h) / 2, size)
     }
 }

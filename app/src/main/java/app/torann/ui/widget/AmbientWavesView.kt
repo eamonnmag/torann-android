@@ -28,10 +28,10 @@ class AmbientWavesView @JvmOverloads constructor(
     private data class Wave(val color: Int, val cycles: Float, val speed: Float, val amp: Float, val phase: Float)
 
     private val waves = listOf(
-        Wave(ContextCompat.getColor(context, R.color.brand_deep), 1.0f, 0.23f, 1.00f, 0.0f),
-        Wave(ContextCompat.getColor(context, R.color.brand_blue), 1.5f, -0.31f, 0.70f, 1.3f),
-        Wave(ContextCompat.getColor(context, R.color.brand_sky), 1.0f, 0.17f, -0.95f, 2.1f),
-        Wave(ContextCompat.getColor(context, R.color.brand_teal), 1.6f, 0.37f, 0.55f, 0.6f),
+        Wave(ContextCompat.getColor(context, R.color.logo_green), 1.0f, 0.23f, 1.00f, 0.0f),
+        Wave(ContextCompat.getColor(context, R.color.logo_silver), 1.5f, -0.31f, 0.70f, 1.3f),
+        Wave(ContextCompat.getColor(context, R.color.logo_orange), 1.0f, 0.17f, -0.95f, 2.1f),
+        Wave(ContextCompat.getColor(context, R.color.logo_white), 1.6f, 0.37f, 0.55f, 0.6f),
     )
     private val d = resources.displayMetrics.density
     private val wavePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

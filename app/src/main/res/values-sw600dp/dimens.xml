@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No bottom bar on large screens: only a little breathing room under content -->
+    <dimen name="nav_overlay_space">32dp</dimen>
+    <!-- Wider side margins so lines and cards don't stretch edge to edge -->
+    <dimen name="content_side_padding">40dp</dimen>
+    <!-- Space taken by the floating navigation rail (16 margin + ~80 rail + 8) -->
+    <dimen name="rail_space">104dp</dimen>
+    <!-- Rail height: 3 items × 72dp + padding, so it floats as a compact pill -->
+    <dimen name="rail_height">240dp</dimen>
+    <!-- Start padding of screen content: side padding plus room for the navigation rail -->
+    <dimen name="content_start_padding">144dp</dimen>
+    <dimen name="map_start_padding">120dp</dimen>
+</resources>

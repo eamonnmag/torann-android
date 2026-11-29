@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets / large screens: floating navigation rail on the left instead of a bottom bar. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:id="@+id/statusScrim"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_status_scrim" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/railCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="16dp"
+        app:cardBackgroundColor="@color/nav_glass"
+        app:cardCornerRadius="36dp"
+        app:cardElevation="12dp"
+        app:strokeColor="@color/outline_variant"
+        app:strokeWidth="1dp">
+
+        <com.google.android.material.navigationrail.NavigationRailView
+            android:id="@+id/navRail"
+            style="@style/Widget.Material3.NavigationRailView"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/rail_height"
+            android:background="@android:color/transparent"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:elevation="0dp"
+            app:itemActiveIndicatorStyle="@style/Widget.Torann.NavIndicator"
+            app:itemIconSize="24dp"
+            app:itemIconTint="@color/nav_item"
+            app:itemMinHeight="72dp"
+            app:itemTextAppearanceActive="@style/TextAppearance.Torann.NavLabel.Active"
+            app:itemTextAppearanceInactive="@style/TextAppearance.Torann.NavLabel"
+            app:itemTextColor="@color/nav_item"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu"
+            app:menuGravity="center" />
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

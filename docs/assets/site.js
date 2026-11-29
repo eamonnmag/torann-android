@@ -21,10 +21,10 @@
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var waves = [
-    { c: "35,80,160", cycles: 1.0, speed: 0.05, amp: 1.0, phase: 0.0 },
-    { c: "59,130,196", cycles: 1.5, speed: -0.07, amp: 0.7, phase: 1.3 },
-    { c: "93,173,226", cycles: 1.0, speed: 0.04, amp: -0.95, phase: 2.1 },
-    { c: "108,212,190", cycles: 1.6, speed: 0.08, amp: 0.55, phase: 0.6 }
+    { c: "51,208,183", cycles: 1.0, speed: 0.05, amp: 1.0, phase: 0.0 },
+    { c: "176,178,179", cycles: 1.5, speed: -0.07, amp: 0.7, phase: 1.3 },
+    { c: "252,143,0", cycles: 1.0, speed: 0.04, amp: -0.95, phase: 2.1 },
+    { c: "227,234,237", cycles: 1.6, speed: 0.08, amp: 0.55, phase: 0.6 }
   ];
   var w = 0, h = 0, dpr = 1, t = 0, last = 0, running = false, visible = true;
 

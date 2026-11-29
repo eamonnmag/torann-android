@@ -2,4 +2,10 @@
 <resources>
     <!-- Space reserved under scrolling content for the floating nav bar -->
     <dimen name="nav_overlay_space">104dp</dimen>
+    <!-- Horizontal padding of scrolling screen content -->
+    <dimen name="content_side_padding">20dp</dimen>
+    <dimen name="rail_space">0dp</dimen>
+    <!-- Start padding of screen content: side padding plus room for the navigation rail -->
+    <dimen name="content_start_padding">20dp</dimen>
+    <dimen name="map_start_padding">16dp</dimen>
 </resources>

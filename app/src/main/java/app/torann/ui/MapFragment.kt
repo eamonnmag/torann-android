@@ -215,8 +215,10 @@ class MapFragment : Fragment() {
         val m = map ?: return
         val pad = (72 * resources.displayMetrics.density).toInt()
         val update = when {
+            // extra left padding for the navigation rail on large screens (0 on phones)
             clusters.size > 1 -> CameraUpdateFactory.newLatLngBounds(
-                LatLngBounds.Builder().includes(clusters.map { LatLng(it.lat, it.lng) }).build(), pad
+                LatLngBounds.Builder().includes(clusters.map { LatLng(it.lat, it.lng) }).build(),
+                pad + resources.getDimensionPixelSize(R.dimen.rail_space), pad, pad, pad
             )
             clusters.size == 1 -> CameraUpdateFactory.newLatLngZoom(
                 LatLng(clusters[0].lat, clusters[0].lng), 14.0
@@ -238,7 +240,37 @@ class MapFragment : Fragment() {
         TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics
     ).toInt()
 
+    /**
+     * Moves the camera so the tapped spot sits in the part of the map that the
+     * detail card/panel doesn't cover (above the bottom card, or left of the side panel).
+     */
+    private fun revealSpot(cluster: LocationCluster, bottomCard: Boolean) {
+        val m = map ?: return
+        val b = _binding ?: return
+        val card = b.locationDetailCard
+        val lp = card.layoutParams as ViewGroup.MarginLayoutParams
+        val rail = resources.getDimensionPixelSize(R.dimen.rail_space).toDouble()
+        val top = b.mapHeader.bottom.toDouble() // keep the spot clear of the floating header
+        val padding = if (bottomCard) doubleArrayOf(rail, top, 0.0, (card.height + lp.bottomMargin).toDouble())
+        else doubleArrayOf(rail, top, (card.width + lp.marginEnd).toDouble(), 0.0)
+        m.animateCamera(
+            CameraUpdateFactory.newCameraPosition(
+                org.maplibre.android.camera.CameraPosition.Builder(m.cameraPosition)
+                    .target(LatLng(cluster.lat, cluster.lng))
+                    .padding(padding)
+                    .build()
+            ), 450
+        )
+    }
+
     private fun hideDetail() {
+        map?.let { m ->
+            if (m.cameraPosition.padding?.any { it != 0.0 } == true) {
+                m.animateCamera(CameraUpdateFactory.newCameraPosition(
+                    org.maplibre.android.camera.CameraPosition.Builder(m.cameraPosition)
+                        .padding(0.0, 0.0, 0.0, 0.0).build()), 300)
+            }
+        }
         setSelected(-1)
         _binding?.locationDetailCard?.visibility = View.GONE
         _binding?.btnRecenter?.visibility = View.VISIBLE
@@ -284,11 +316,17 @@ class MapFragment : Fragment() {
 
             // Cap the card so the map (and the tapped pin) stays visible; content scrolls inside.
             val card = b.locationDetailCard
-            card.layoutParams = card.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+            // Phones: a bottom card, capped so the map stays visible. Wide screens use a
+            // full-height side panel (layout-w840dp), which is left as laid out.
+            val bottomCard = card.layoutParams.width == ViewGroup.LayoutParams.MATCH_PARENT
+            if (bottomCard) card.layoutParams = card.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
             card.visibility = View.VISIBLE
             card.post {
-                val max = (b.root.height * 0.58f).toInt()
-                if (card.height > max) card.layoutParams = card.layoutParams.apply { height = max }
+                if (bottomCard) {
+                    val max = (b.root.height * 0.58f).toInt()
+                    if (card.height > max) card.layoutParams = card.layoutParams.apply { height = max }
+                }
+                card.post { revealSpot(cluster, bottomCard) }
             }
             b.btnRecenter.visibility = View.GONE
         }

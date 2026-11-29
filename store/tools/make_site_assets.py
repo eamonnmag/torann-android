@@ -9,18 +9,34 @@ RAW = os.path.join(ROOT, "store", "raw-screenshots")
 OUT = os.path.join(ROOT, "docs", "assets", "img")
 os.makedirs(OUT, exist_ok=True)
 
-PATHS = [
-    ("M26,54 C34,62 44,73.5 58,73.5 C70,73.5 78,62 82,54", "#2350A0"),
-    ("M26,54 C30,50 34,46 39,46 C48,46 54,58 64,58 C72,58 78,56 82,54", "#3B82C4"),
-    ("M26,54 C36,56 44,34.5 58,34.5 C70,34.5 78,46 82,54", "#5DADE2"),
-    ("M26,55 C38,60 48,46 62,46 C72,46 78,50 82,54", "#6CD4BE"),
-]
+# ---- master logo (store/brand/logo.svg) ----
+import re as _re
+_LOGO = open(os.path.join(os.path.join(ROOT, "store"), "brand", "logo.svg")).read()
+LOGO_BG = _re.search(r'<rect[^>]*fill="(#[0-9A-Fa-f]{6})"', _LOGO).group(1)
+LOGO_PATHS = _re.findall(r'<path d="([^"]+)" fill="(#[0-9A-Fa-f]{6})"', _LOGO)
+LOGO_BOX = (86.2, 205.9, 520.0, 279.2)  # x, y, w, h of the mark in the 692-unit canvas
+LOGO_WAVES = [(51, 208, 183), (176, 178, 179), (252, 143, 0), (227, 234, 237)]  # green, silver, orange, white
+
+def logo_svg(size, scale_frac=0.72, background=True):
+    """Square SVG of the mark; the mark spans scale_frac of the width."""
+    x, y, w, h = LOGO_BOX
+    k = size * scale_frac / w
+    body = "".join(f'<path d="{d}" fill="{c}"/>' for d, c in LOGO_PATHS)
+    bg = f'<rect width="{size}" height="{size}" fill="{LOGO_BG}"/>' if background else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{bg}'
+            f'<g transform="translate({size/2} {size/2}) scale({k}) translate({-(x + w/2)} {-(y + h/2)})">{body}</g></svg>')
+
 
 def mark_svg(bg):
-    paths = "".join(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3.2" stroke-linecap="round"/>' for d, c in PATHS)
-    rect = '<rect x="18" y="18" width="72" height="72" rx="18" fill="#1B2830"/>' if bg else ""
-    vb = "18 18 72 72" if bg else "22 30 64 48"
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{rect}{paths}</svg>'
+    """Logo for the site: bg=True gives the rounded app-icon look (favicon), False the bare mark."""
+    x, y, w, h = LOGO_BOX
+    body = "".join(f'<path d="{d}" fill="{c}"/>' for d, c in LOGO_PATHS)
+    if bg:
+        pad = 0.16 * w
+        side = w + 2 * pad
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x - pad} {y + h/2 - side/2} {side} {side}">'
+                f'<rect x="{x - pad}" y="{y + h/2 - side/2}" width="{side}" height="{side}" rx="{side*0.22}" fill="{LOGO_BG}"/>{body}</svg>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}">{body}</svg>'
 
 def write(name, data):
     with open(os.path.join(OUT, name), "w") as f:
@@ -79,8 +95,8 @@ def paste_shadowed(base, im, xy, angle=0.0):
 def waves(base, cy, amp, alpha):
     W, H = base.size; ss = 2
     layer = Image.new("RGBA", (W * ss, H * ss), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-    for col, cyc, a, ph in [((35, 80, 160), 1.0, 1.0, 0.0), ((59, 130, 196), 1.5, 0.7, 1.3),
-                            ((93, 173, 226), 1.0, -0.95, 2.1), ((108, 212, 190), 1.6, 0.55, 0.6)]:
+    for col, cyc, a, ph in [(LOGO_WAVES[0], 1.0, 1.0, 0.0), (LOGO_WAVES[1], 1.5, 0.7, 1.3),
+                            (LOGO_WAVES[2], 1.0, -0.95, 2.1), (LOGO_WAVES[3], 1.6, 0.55, 0.6)]:
         pts = [((x / 160) * W * ss, (cy + a * amp * math.sin(math.pi * x / 160) * math.sin(2 * math.pi * cyc * x / 160 + ph)) * ss)
                for x in range(161)]
         d.line(pts, fill=col + (alpha,), width=4 * ss, joint="curve")

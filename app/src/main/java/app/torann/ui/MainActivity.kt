@@ -28,10 +28,25 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Floating nav: lift the pill above the gesture/nav bar instead of letting
-        // BottomNavigationView pad itself internally.
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { _, insets -> insets }
-        binding.navCard.applyBottomInsetMargin()
+        // Phones: floating bottom bar, lifted above the gesture/nav bar (instead of letting
+        // BottomNavigationView pad itself). Tablets (sw600dp layout): navigation rail.
+        binding.bottomNav?.let { bar ->
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bar) { _, insets -> insets }
+        }
+        binding.navCard?.applyBottomInsetMargin()
+        binding.railCard?.let { card ->
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.navRail!!) { _, insets -> insets }
+            val base = (card.layoutParams as android.view.ViewGroup.MarginLayoutParams).marginStart
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(card) { v, insets ->
+                val left = insets.getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.systemBars() or
+                        androidx.core.view.WindowInsetsCompat.Type.displayCutout()
+                ).left
+                (v.layoutParams as android.view.ViewGroup.MarginLayoutParams).marginStart = base + left
+                v.requestLayout()
+                insets
+            }
+        }
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.statusScrim) { v, insets ->
             val top = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars()).top
             v.layoutParams = v.layoutParams.apply { height = top }
@@ -45,7 +60,8 @@ class MainActivity : AppCompatActivity() {
             switchTo(LiveFragment())
         }
 
-        binding.bottomNav.setOnItemSelectedListener { item ->
+        val nav: com.google.android.material.navigation.NavigationBarView = binding.bottomNav ?: binding.navRail!!
+        nav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_live -> switchTo(LiveFragment())
                 R.id.nav_history -> switchTo(HistoryFragment())
@@ -54,7 +70,7 @@ class MainActivity : AppCompatActivity() {
             true
         }
         // Don't rebuild the current screen when its tab is tapped again.
-        binding.bottomNav.setOnItemReselectedListener { }
+        nav.setOnItemReselectedListener { }
     }
 
     private fun switchTo(fragment: Fragment) {
