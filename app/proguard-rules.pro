@@ -5,9 +5,6 @@
 # Keep Room entities
 -keep class app.torann.data.** { *; }
 
-# Keep MPAndroidChart classes
--keep class com.github.mikephil.charting.** { *; }
-
 # Keep data classes
 -keep class app.torann.data.NoiseMeasurement { *; }
 -keep class app.torann.data.LocationWrapper { *; }

@@ -12,7 +12,7 @@ android {
         applicationId "app.torann"
         minSdk 24
         targetSdk 36
-        versionCode 4
+        versionCode 5
         versionName "1.3"
 
         buildConfigField "boolean", "DEMO", "false"
@@ -51,7 +51,8 @@ android {
             buildConfigField "boolean", "DEMO", "true"
         }
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
