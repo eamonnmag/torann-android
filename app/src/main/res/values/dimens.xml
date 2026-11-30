@@ -5,6 +5,8 @@
     <!-- Horizontal padding of scrolling screen content -->
     <dimen name="content_side_padding">20dp</dimen>
     <dimen name="rail_space">0dp</dimen>
+    <!-- Only used by the sw600dp navigation rail; default keeps lint and other configs safe -->
+    <dimen name="rail_height">240dp</dimen>
     <!-- Start padding of screen content: side padding plus room for the navigation rail -->
     <dimen name="content_start_padding">20dp</dimen>
     <dimen name="map_start_padding">16dp</dimen>

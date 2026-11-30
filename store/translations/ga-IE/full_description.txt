@@ -1,0 +1,47 @@
+Is méadar deicibeilí agus dialann torainn in aon aip amháin é Torann. Tomhais leibhéil fuaime in dBA, tabhair faoi deara cad is cúis leis an torann, féach cathain agus cén áit a bhfuil sé is airde, agus easpórtáil taifead soiléir is féidir leat a chomhroinnt.
+
+Bíodh sé ina obair tógála béal dorais, trácht agus mópaidí taobh amuigh den fhuinneog, comharsa ghlórach nó áit oibre thorannach, cabhraíonn Torann leat an torann timpeall ort a thuiscint agus taifead a choinneáil air.
+
+<b>MÉADAR LEIBHÉIL FUAIME FÍORAMA</b>
+• Léamha beo ualaithe A (dBA) le hualú ama caighdeánach “Fast”
+• Tomhsaire stua, an leibhéal torainn reatha agus samplaí laethúla (seomra ciúin, trácht, ceol ard…)
+• Íosmhéid, meán (Leq) agus buaic an tseisiúin
+• Rian beo 30 soicind daite de réir crios torainn
+• Rabhadh nuair atá ionchur an mhicreafóin rólódáilte
+• Leanann sé ag tomhas sa chúlra le fógra beo
+
+<b>CLIBEÁIL A GCLOISEANN TÚ</b>
+• Clibeanna le tapáil amháin: tógáil, torann sráide, gluaisteáin, mópaidí & gluaisrothair, leoraithe & busanna, daoine ag caint, ceol, comharsana, bonnáin, aerárthaí, traenacha & tramanna, madraí, innealra & aerchóiriú, gaoth & báisteach
+• Cruthaigh do chlibeanna féin, mar “séideoir duilleog” nó “leoraí bruscair”
+• Cuir nóta gearr leis. Stampáiltear an t-am, an leibhéal agus an suíomh ar gach nóta
+
+<b>STAIR AGUS LÉARGAIS</b>
+• Amhairc inniu, 7 lá agus 30 lá leis an meánleibhéal, an leibhéal is ciúine agus is airde
+• Cairt amlíne le raonta íos–uas agus do nótaí i gcomhthéacs; tapáil chun aon nóiméad a scrúdú
+• Rithim laethúil: meánleibhéal do gach uair an chloig, ionas go bhfeicfidh tú cathain is airde é
+• Am caite i ngach crios torainn, ó chiúin go an-ard
+
+<b>COMHROINN SEISIÚN MAR ÍOMHÁ</b>
+• Déan íomhá de cheolchoirm, de rás nó d'oíche amuigh lena amlíne, a bhuaic agus a dháileog torainn
+
+<b>LÉARSCÁIL TORAINN</b>
+• Féach áiteanna glóracha agus ciúine ar léarscáil, gach spota lena mheánleibhéal
+• Tapáil ar spota chun a raon, a ndearnadh a chloisteáil ann agus a phróifíl lae / tráthnóna / oíche a fheiceáil
+
+<b>EASPÓRTÁIL DO DHIALANN TORAINN</b>
+• Easpórtáil nótaí mar CSV le haghaidh Excel, Numbers nó Google Sheets
+• Scag de réir tréimhse agus clibe, m.sh. “tógáil” amháin
+• Más mian leat, cuir na leibhéil tomhaiste timpeall gach nóta san áireamh (Leq, uas, íos)
+• Comhroinn trí ríomhphost, teachtaireachtaí nó stóráil scamall
+
+<b>CALABRÚ</b>
+Bíonn difríocht idir micreafóin fón, mar sin is meastacháin iad na léamha ar dtús. Le haghaidh cruinnis níos fearr, coinnigh d'fhón in aice le méadar leibhéil fuaime tagartha agus coigeartaigh fritháireamh calabraithe Torann go dtí go mbeidh siad ar aon dul.
+
+<b>PRÍOBHÁIDEACH Ó DHÚCHAS</b>
+• Gan chuntas, gan fógraí, gan anailísíocht
+• Déantar anailís ar an bhfuaim ar d'fhón agus ní thaifeadtar ná ní uaslódáiltear riamh í; ní shábháiltear ach leibhéil fuaime
+• Fanann do léamha, do nótaí agus do shuímh ar do ghléas mura n-easpórtálann tú iad
+• Tá an suíomh roghnach; gan é, ní chuirtear na léamha ar an léarscáil
+
+<b>EOLAS ÚSÁIDEACH</b>
+Uirlis áisiúil laethúil é Torann, ní méadar leibhéil fuaime deimhnithe. Le haghaidh tomhais dhlíthiúla nó ceirde, úsáid trealamh gairmiúil calabraithe. Is féidir le fuaimeanna an-ard dul thar a bhfuil micreafón fóin in ann a ghabháil.

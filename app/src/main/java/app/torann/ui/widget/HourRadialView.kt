@@ -70,7 +70,7 @@ class HourRadialView @JvmOverloads constructor(
     fun setData(values: Map<Int, Float>, animate: Boolean) {
         for (h in 0 until 24) avg[h] = values[h]
         selected = -1
-        if (animate && ValueAnimator.areAnimatorsEnabled()) {
+        if (animate && animatorsEnabled()) {
             ValueAnimator.ofFloat(0f, 1f).apply {
                 duration = 600
                 interpolator = DecelerateInterpolator()
@@ -121,14 +121,14 @@ class HourRadialView @JvmOverloads constructor(
 
         val h = if (selected >= 0) selected else loudestHour
         if (h < 0) {
-            canvas.drawText("No data", cx, cy + 4 * d, centerSmall)
+            canvas.drawText(context.getString(app.torann.R.string.no_data_title), cx, cy + 4 * d, centerSmall)
             return
         }
         val v = avg[h]
-        canvas.drawText(if (selected >= 0) "At" else "Loudest", cx, cy - 16 * d, centerSmall)
+        canvas.drawText(context.getString(if (selected >= 0) app.torann.R.string.rhythm_at else app.torann.R.string.stat_loudest), cx, cy - 16 * d, centerSmall)
         canvas.drawText(String.format(Locale.getDefault(), "%02d:00", h), cx, cy + 8 * d, centerBig)
         canvas.drawText(
-            if (v != null) String.format(Locale.getDefault(), "%.0f dB avg", v) else "no data",
+            if (v != null) context.getString(app.torann.R.string.db_avg, v) else context.getString(app.torann.R.string.no_data),
             cx, cy + 26 * d, centerSmall
         )
     }

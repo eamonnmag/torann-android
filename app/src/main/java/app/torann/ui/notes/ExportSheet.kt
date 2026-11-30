@@ -105,7 +105,7 @@ class ExportSheet : BottomSheetDialogFragment() {
         val b = _binding ?: return
         matching = all.filter { selectedTag == null || selectedTag in it.tagList }
         b.tvCount.text = if (matching.isEmpty()) getString(R.string.export_none)
-        else getString(R.string.export_count, matching.size)
+        else resources.getQuantityString(R.plurals.export_count, matching.size, matching.size)
         b.btnExport.isEnabled = matching.isNotEmpty()
     }
 

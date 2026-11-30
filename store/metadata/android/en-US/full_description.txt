@@ -21,6 +21,9 @@ Whether it's construction next door, traffic and mopeds outside your window, a n
 • Daily rhythm: average level for every hour of the day, so you can see when it's loudest
 • Time spent in each noise zone, from quiet to very loud
 
+<b>SHARE A SESSION AS AN IMAGE</b>
+• Turn a concert, a race or a night out into an image with its timeline, peak and noise dose
+
 <b>NOISE MAP</b>
 • See loud and quiet places on a map, each spot labelled with its average level
 • Tap a spot for its range, what was heard there, and its day / evening / night profile

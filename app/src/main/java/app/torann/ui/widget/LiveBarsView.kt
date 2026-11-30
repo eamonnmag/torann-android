@@ -52,7 +52,7 @@ class LiveBarsView @JvmOverloads constructor(
         values.addLast(db)
         while (values.size > capacity) values.removeFirst()
         scroller?.cancel()
-        if (ValueAnimator.areAnimatorsEnabled()) {
+        if (animatorsEnabled()) {
             scroller = ValueAnimator.ofFloat(1f, 0f).apply {
                 duration = 240
                 interpolator = LinearInterpolator()

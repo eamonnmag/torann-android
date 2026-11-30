@@ -1,0 +1,47 @@
+Torann («ruido» en irlandés) es un sonómetro y un diario de ruido en una sola app. Mide el nivel de sonido en dBA, anota qué causa el ruido, descubre cuándo y dónde es más alto y exporta un registro claro para compartir.
+
+Ya sean obras al lado, tráfico y motos bajo la ventana, un vecino ruidoso o un trabajo con mucho ruido, Torann te ayuda a entender el ruido que te rodea y a dejar constancia de él.
+
+<b>SONÓMETRO EN TIEMPO REAL</b>
+• Lecturas en vivo con ponderación A (dBA) y ponderación temporal estándar «Fast»
+• Indicador de arco, nivel de ruido actual y ejemplos cotidianos (habitación tranquila, tráfico, música alta…)
+• Mínimo, media (Leq) y pico de la sesión
+• Traza en vivo de 30 segundos coloreada por zona de ruido
+• Aviso cuando la entrada del micrófono se satura
+• Sigue midiendo en segundo plano con una notificación en vivo
+
+<b>ANOTA LO QUE OYES</b>
+• Etiquetas con un toque: obras, ruido de la calle, coches, motos y ciclomotores, camiones y autobuses, gente hablando, música, vecinos, sirenas, aviones, trenes y tranvías, perros, maquinaria y aire acondicionado, viento y lluvia
+• Crea tus propias etiquetas, como «soplador de hojas» o «camión de la basura»
+• Añade una nota breve. Cada nota guarda la hora, el nivel y la ubicación
+
+<b>HISTORIAL Y ANÁLISIS</b>
+• Vistas de hoy, 7 días y 30 días con niveles medio, más tranquilo y más alto
+• Gráfico temporal con rangos mín–máx y tus notas en contexto; toca para inspeccionar cualquier momento
+• Ritmo diario: nivel medio de cada hora del día, para ver cuándo hay más ruido
+• Tiempo en cada zona de ruido, de tranquilo a muy alto
+
+<b>COMPARTE UNA SESIÓN COMO IMAGEN</b>
+• Convierte un concierto, una carrera o una noche de fiesta en una imagen con su evolución, pico y dosis de ruido
+
+<b>MAPA DE RUIDO</b>
+• Ve en un mapa los lugares ruidosos y tranquilos, cada uno con su nivel medio
+• Toca un lugar para ver su rango, lo que se oyó allí y su perfil de día / tarde / noche
+
+<b>EXPORTA TU REGISTRO DE RUIDO</b>
+• Exporta las notas en CSV para Excel, Numbers u Hojas de cálculo de Google
+• Filtra por periodo y por etiqueta, p. ej. solo «obras»
+• Incluye opcionalmente los niveles medidos alrededor de cada nota (Leq, máx, mín)
+• Comparte por correo, mensajería o almacenamiento en la nube
+
+<b>CALIBRACIÓN</b>
+Los micrófonos de los teléfonos varían, así que de serie las lecturas son estimaciones. Para mayor precisión, coloca el teléfono junto a un sonómetro de referencia y ajusta el desfase de calibración de Torann hasta que coincidan.
+
+<b>PRIVADO POR DISEÑO</b>
+• Sin cuenta, sin anuncios, sin analíticas
+• El audio se analiza en tu teléfono y nunca se graba ni se sube; solo se guardan los niveles de sonido
+• Tus lecturas, notas y ubicaciones se quedan en tu dispositivo salvo que las exportes
+• La ubicación es opcional; sin ella, las lecturas simplemente no aparecen en el mapa
+
+<b>CONVIENE SABER</b>
+Torann es una herramienta útil para el día a día, no un sonómetro certificado. Para mediciones legales o laborales, usa equipos profesionales calibrados. Los sonidos muy fuertes pueden superar lo que capta el micrófono de un teléfono.

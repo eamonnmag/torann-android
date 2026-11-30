@@ -21,7 +21,7 @@ object NoteViews {
     fun bindRows(container: LinearLayout, notes: List<Annotation>, limit: Int = 30, onClick: (Annotation) -> Unit) {
         val ctx = container.context
         val inflater = LayoutInflater.from(ctx)
-        val fmt = SimpleDateFormat("EEE d MMM · HH:mm", Locale.getDefault())
+        val fmt = app.torann.L10n.dateFormat("EEEdMMMHHmm")
         container.removeAllViews()
         notes.take(limit).forEach { n ->
             val row = ItemNoteBinding.inflate(inflater, container, false)

@@ -8,6 +8,7 @@ import org.maplibre.android.MapLibre
 class TorannApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        L10n.init(this)
         // Initialise MapLibre once, before any MapView is inflated.
         MapLibre.getInstance(this)
         Thread {

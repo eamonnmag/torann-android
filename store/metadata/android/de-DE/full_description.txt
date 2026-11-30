@@ -1,0 +1,47 @@
+Torann (irisch für „Lärm“) ist Schallpegelmesser und Lärmtagebuch in einem. Miss den Schallpegel in dBA, notiere, was den Lärm verursacht, sieh, wann und wo es am lautesten ist, und exportiere ein übersichtliches Protokoll zum Teilen.
+
+Ob Baustelle nebenan, Verkehr und Mopeds vor dem Fenster, laute Nachbarn oder ein lauter Arbeitsplatz: Torann hilft dir, den Lärm um dich herum zu verstehen und festzuhalten.
+
+<b>SCHALLPEGELMESSER IN ECHTZEIT</b>
+• Live-Messwerte mit A-Bewertung (dBA) und standardmäßiger Zeitbewertung „Fast“
+• Bogenanzeige, aktueller Lärmpegel und Alltagsbeispiele (ruhiger Raum, Verkehr, laute Musik …)
+• Minimum, Mittelwert (Leq) und Spitze der Sitzung
+• 30-Sekunden-Live-Verlauf, eingefärbt nach Lärmstufe
+• Warnung, wenn der Mikrofoneingang übersteuert ist
+• Misst im Hintergrund weiter, mit Live-Benachrichtigung
+
+<b>NOTIERE, WAS DU HÖRST</b>
+• Tags mit einem Tipp: Baustelle, Straßenlärm, Autos, Mopeds & Motorräder, Lkw & Busse, Gespräche, Musik, Nachbarn, Sirenen, Flugzeuge, Züge & Straßenbahnen, Hunde, Maschinen & Klimaanlage, Wind & Regen
+• Eigene Tags anlegen, etwa „Laubbläser“ oder „Müllabfuhr“
+• Kurze Notiz hinzufügen. Jede Notiz speichert Uhrzeit, Pegel und Standort
+
+<b>LÄRMVERLAUF & AUSWERTUNG</b>
+• Ansichten für heute, 7 Tage und 30 Tage mit mittlerem, leisestem und lautestem Pegel
+• Zeitverlauf mit Min–Max-Bereichen und deinen Notizen im Kontext; tippen, um jeden Moment anzusehen
+• Tagesrhythmus: Durchschnittspegel für jede Stunde des Tages, damit du siehst, wann es am lautesten ist
+• Zeit in jeder Lärmstufe, von leise bis sehr laut
+
+<b>SITZUNG ALS BILD TEILEN</b>
+• Mach aus einem Konzert, einem Rennen oder einem Abend ein Bild mit Zeitverlauf, Spitze und Lärmdosis
+
+<b>LÄRMKARTE</b>
+• Laute und leise Orte auf einer Karte, jeder mit seinem Durchschnittspegel
+• Tippe auf einen Ort für Pegelbereich, gehörte Geräusche und Tag-/Abend-/Nacht-Profil
+
+<b>LÄRMPROTOKOLL EXPORTIEREN</b>
+• Notizen als CSV für Excel, Numbers oder Google Tabellen exportieren
+• Nach Zeitraum und Tag filtern, z. B. nur „Baustelle“
+• Optional die gemessenen Pegel um jede Notiz herum einbeziehen (Leq, Max, Min)
+• Per E-Mail, Messenger oder Cloud-Speicher teilen
+
+<b>KALIBRIERUNG</b>
+Handymikrofone unterscheiden sich, daher sind die Messwerte ab Werk Schätzungen. Für mehr Genauigkeit halte dein Telefon neben einen Referenz-Schallpegelmesser und passe den Kalibrierungs-Offset in Torann an, bis beide übereinstimmen.
+
+<b>DATENSCHUTZ VON ANFANG AN</b>
+• Kein Konto, keine Werbung, keine Analyse
+• Audio wird auf dem Telefon ausgewertet und nie aufgenommen oder hochgeladen; gespeichert werden nur Schallpegel
+• Messwerte, Notizen und Standorte bleiben auf deinem Gerät, solange du sie nicht exportierst
+• Standort ist optional; ohne ihn erscheinen Messwerte einfach nicht auf der Karte
+
+<b>GUT ZU WISSEN</b>
+Torann ist ein hilfreiches Alltagswerkzeug, kein zertifizierter Schallpegelmesser. Für rechtliche oder arbeitsschutzbezogene Messungen verwende kalibrierte Profigeräte. Sehr laute Geräusche können über dem liegen, was ein Handymikrofon erfassen kann.

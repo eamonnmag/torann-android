@@ -1,0 +1,47 @@
+Torann («rumore» in irlandese) è un fonometro e un diario del rumore in un'unica app. Misura il livello sonoro in dBA, annota cosa causa il rumore, scopri quando e dove è più forte ed esporta un registro chiaro da condividere.
+
+Che si tratti di un cantiere accanto, di traffico e scooter sotto la finestra, di un vicino rumoroso o di un luogo di lavoro chiassoso, Torann ti aiuta a capire il rumore intorno a te e a tenerne traccia.
+
+<b>FONOMETRO IN TEMPO REALE</b>
+• Letture live ponderate A (dBA) con la ponderazione temporale standard «Fast»
+• Indicatore ad arco, livello attuale ed esempi quotidiani (stanza silenziosa, traffico, musica alta…)
+• Minimo, media (Leq) e picco della sessione
+• Traccia live di 30 secondi colorata per fascia di rumore
+• Avviso quando l'ingresso del microfono è saturo
+• Continua a misurare in background con una notifica live
+
+<b>ANNOTA COSA SENTI</b>
+• Tag con un tocco: cantiere, rumore di strada, auto, scooter e moto, camion e autobus, persone che parlano, musica, vicini, sirene, aerei, treni e tram, cani, macchinari e aria condizionata, vento e pioggia
+• Crea i tuoi tag, come «soffiatore per foglie» o «camion dei rifiuti»
+• Aggiungi una breve nota. Ogni nota registra ora, livello e posizione
+
+<b>CRONOLOGIA E ANALISI</b>
+• Viste oggi, 7 giorni e 30 giorni con livello medio, più silenzioso e più forte
+• Grafico temporale con intervalli min–max e le tue note nel contesto; tocca per esaminare ogni momento
+• Ritmo quotidiano: livello medio per ogni ora del giorno, per vedere quando è più rumoroso
+• Tempo trascorso in ogni fascia di rumore, da silenzioso a molto forte
+
+<b>CONDIVIDI UNA SESSIONE COME IMMAGINE</b>
+• Trasforma un concerto, una gara o una serata in un'immagine con andamento, picco e dose di rumore
+
+<b>MAPPA DEL RUMORE</b>
+• Vedi i luoghi rumorosi e silenziosi su una mappa, ognuno con il suo livello medio
+• Tocca un punto per vederne l'intervallo, cosa si è sentito e il profilo giorno / sera / notte
+
+<b>ESPORTA IL TUO REGISTRO DEL RUMORE</b>
+• Esporta le note in CSV per Excel, Numbers o Google Fogli
+• Filtra per periodo e per tag, ad es. solo «cantiere»
+• Includi facoltativamente i livelli misurati intorno a ogni nota (Leq, max, min)
+• Condividi via email, messaggi o archiviazione cloud
+
+<b>CALIBRAZIONE</b>
+I microfoni dei telefoni sono diversi, quindi senza regolazioni le letture sono stime. Per una maggiore precisione, tieni il telefono accanto a un fonometro di riferimento e regola l'offset di calibrazione di Torann finché i valori coincidono.
+
+<b>PRIVACY FIN DALLA PROGETTAZIONE</b>
+• Nessun account, nessuna pubblicità, nessuna analisi
+• L'audio viene analizzato sul telefono e non viene mai registrato né caricato; si salvano solo i livelli sonori
+• Letture, note e posizioni restano sul tuo dispositivo, a meno che tu non le esporti
+• La posizione è facoltativa; senza, le letture semplicemente non compaiono sulla mappa
+
+<b>BUONO A SAPERSI</b>
+Torann è uno strumento utile per tutti i giorni, non un fonometro certificato. Per misurazioni legali o professionali usa strumenti professionali calibrati. I suoni molto forti possono superare ciò che il microfono di un telefono riesce a rilevare.

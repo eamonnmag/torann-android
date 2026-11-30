@@ -1,23 +1,29 @@
 package app.torann.ui
 
 import androidx.annotation.ColorRes
+import androidx.annotation.StringRes
+import app.torann.L10n
 import app.torann.R
 
 /** Shared noise-level scale used by the gauge, charts and map pins. */
 enum class NoiseLevel(
     val bucketKey: String,
-    val label: String,
+    @StringRes private val labelRes: Int,
     val shortLabel: String,
-    val rangeLabel: String,
-    val hint: String,
+    @StringRes private val rangeRes: Int,
+    @StringRes private val hintRes: Int,
     @ColorRes val color: Int,
     val upperBound: Float
 ) {
-    QUIET("quiet", "Quiet", "<40", "Under 40 dB", "Library, quiet room", R.color.level_quiet, 40f),
-    MODERATE("moderate", "Moderate", "40", "40–59 dB", "Conversation, office", R.color.level_moderate, 60f),
-    BUSY("busy", "Busy", "60", "60–74 dB", "Busy restaurant, traffic", R.color.level_busy, 75f),
-    LOUD("loud", "Loud", "75", "75–89 dB", "Heavy traffic, loud music", R.color.level_loud, 90f),
-    EXTREME("extreme", "Very loud", "90+", "90+ dB", "Long exposure can harm hearing", R.color.level_extreme, Float.MAX_VALUE);
+    QUIET("quiet", R.string.level_quiet, "<40", R.string.level_quiet_range, R.string.level_quiet_hint, R.color.level_quiet, 40f),
+    MODERATE("moderate", R.string.level_moderate, "40", R.string.level_moderate_range, R.string.level_moderate_hint, R.color.level_moderate, 60f),
+    BUSY("busy", R.string.level_busy, "60", R.string.level_busy_range, R.string.level_busy_hint, R.color.level_busy, 75f),
+    LOUD("loud", R.string.level_loud, "75", R.string.level_loud_range, R.string.level_loud_hint, R.color.level_loud, 90f),
+    EXTREME("extreme", R.string.level_extreme, "90+", R.string.level_extreme_range, R.string.level_extreme_hint, R.color.level_extreme, Float.MAX_VALUE);
+
+    val label: String get() = L10n.str(labelRes)
+    val rangeLabel: String get() = L10n.str(rangeRes)
+    val hint: String get() = L10n.str(hintRes)
 
     companion object {
         fun of(db: Float): NoiseLevel = entries.first { db < it.upperBound }

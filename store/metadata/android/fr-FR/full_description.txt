@@ -1,0 +1,47 @@
+Torann (« bruit » en irlandais) est à la fois un sonomètre et un journal du bruit. Mesurez le niveau sonore en dBA, notez ce qui cause le bruit, voyez quand et où c'est le plus bruyant, et exportez un relevé clair que vous pouvez partager.
+
+Chantier à côté, circulation et scooters sous vos fenêtres, voisin bruyant ou lieu de travail sonore : Torann vous aide à comprendre le bruit qui vous entoure et à en garder une trace.
+
+<b>SONOMÈTRE EN TEMPS RÉEL</b>
+• Mesures pondérées A (dBA) en direct, avec la pondération temporelle standard « Fast »
+• Jauge, niveau de bruit actuel et exemples du quotidien (pièce calme, circulation, musique forte…)
+• Minimum, moyenne (Leq) et pic de la session
+• Tracé en direct sur 30 secondes, coloré par zone de bruit
+• Alerte quand l'entrée du micro est saturée
+• Continue de mesurer en arrière-plan avec une notification en direct
+
+<b>NOTEZ CE QUE VOUS ENTENDEZ</b>
+• Étiquettes en un geste : chantier, bruit de rue, voitures, scooters et motos, camions et bus, conversations, musique, voisins, sirènes, avions, trains et trams, chiens, machines et clim, vent et pluie
+• Créez vos propres étiquettes, comme « souffleur de feuilles » ou « camion poubelle »
+• Ajoutez une courte note. Chaque note est horodatée avec le niveau et la position
+
+<b>HISTORIQUE ET ANALYSES</b>
+• Vues aujourd'hui, 7 jours et 30 jours avec niveaux moyen, plus calme et plus bruyant
+• Graphique chronologique avec plages min–max et vos notes en contexte ; touchez pour examiner chaque moment
+• Rythme quotidien : niveau moyen pour chaque heure de la journée, pour voir quand c'est le plus bruyant
+• Temps passé dans chaque zone de bruit, du calme au très bruyant
+
+<b>PARTAGEZ UNE SESSION EN IMAGE</b>
+• Transformez un concert, une course ou une soirée en image avec sa chronologie, son pic et sa dose de bruit
+
+<b>CARTE DU BRUIT</b>
+• Repérez les lieux bruyants et calmes sur une carte, chacun avec son niveau moyen
+• Touchez un lieu pour voir sa plage, ce qu'on y a entendu et son profil jour / soir / nuit
+
+<b>EXPORTEZ VOTRE JOURNAL DU BRUIT</b>
+• Exportez les notes en CSV pour Excel, Numbers ou Google Sheets
+• Filtrez par période et par étiquette, par ex. seulement « chantier »
+• Incluez si vous le souhaitez les niveaux mesurés autour de chaque note (Leq, max, min)
+• Partagez par e-mail, messagerie ou stockage cloud
+
+<b>ÉTALONNAGE</b>
+Les micros des téléphones diffèrent : sans réglage, les mesures sont des estimations. Pour plus de précision, placez votre téléphone à côté d'un sonomètre de référence et ajustez le décalage d'étalonnage de Torann jusqu'à ce que les valeurs correspondent.
+
+<b>CONFIDENTIEL PAR CONCEPTION</b>
+• Pas de compte, pas de publicité, pas d'analyse d'usage
+• Le son est analysé sur votre téléphone et n'est jamais enregistré ni envoyé ; seuls les niveaux sonores sont conservés
+• Vos mesures, notes et positions restent sur votre appareil, sauf si vous les exportez
+• La localisation est facultative ; sans elle, les mesures ne sont simplement pas placées sur la carte
+
+<b>BON À SAVOIR</b>
+Torann est un outil pratique au quotidien, pas un sonomètre certifié. Pour des mesures légales ou professionnelles, utilisez un équipement professionnel étalonné. Les sons très forts peuvent dépasser ce qu'un micro de téléphone peut capter.

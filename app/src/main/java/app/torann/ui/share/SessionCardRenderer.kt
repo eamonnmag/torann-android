@@ -83,7 +83,7 @@ class SessionCardRenderer(private val ctx: Context) {
         drawMark(cv, pad, y, 64f)
         val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 30f; color = text2; letterSpacing = 0.18f }
         cv.drawText("TORANN", pad + 84f, y + 34f, small)
-        val dateStr = SimpleDateFormat("EEE d MMM yyyy", Locale.getDefault()).format(Date(card.start))
+        val dateStr = app.torann.L10n.dateFormat("EEEdMMMyyyy").format(Date(card.start))
         small.letterSpacing = 0f; small.typeface = regular
         cv.drawText(dateStr, w - pad - small.measureText(dateStr), y + 34f, small)
         y += if (story) 112f else 98f
@@ -99,7 +99,7 @@ class SessionCardRenderer(private val ctx: Context) {
         val durH = (card.end - card.start) / 3_600_000.0
         val sub = buildList {
             add("${tf.format(Date(card.start))}–${tf.format(Date(card.end))}")
-            add(Exposure.formatDuration(durH))
+            add(Exposure.formatDuration(durH, ctx.getString(R.string.duration_over_24h)))
             card.place?.let { add(it) }
         }.joinToString("  ·  ")
         val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = regular; textSize = 34f; color = text2 }
@@ -108,7 +108,7 @@ class SessionCardRenderer(private val ctx: Context) {
 
         // ---- hero: peak
         val over = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 28f; color = text2; letterSpacing = 0.16f }
-        cv.drawText("PEAK", pad, y + 28f, over)
+        cv.drawText(ctx.getString(R.string.card_peak).uppercase(Locale.getDefault()), pad, y + 28f, over)
         val bigSize = if (story) 250f else 184f
         val big = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = light; textSize = bigSize; color = text }
         val peakStr = String.format(Locale.getDefault(), "%.0f", card.peak)
@@ -122,9 +122,10 @@ class SessionCardRenderer(private val ctx: Context) {
         // ---- stat tiles
         val aboveMin = minutesAbove(card, 85f)
         val tiles = listOf(
-            "Average (Leq)" to fmtDb(card.leq),
-            "Minimum" to (card.min?.let { fmtDb(it) } ?: "–"),
-            "Time ≥ 85 dB" to (if (aboveMin <= 0.0) "none" else Exposure.formatDuration(aboveMin / 60.0))
+            ctx.getString(R.string.card_average) to fmtDb(card.leq),
+            ctx.getString(R.string.card_minimum) to (card.min?.let { fmtDb(it) } ?: "–"),
+            ctx.getString(R.string.card_time_above) to (if (aboveMin <= 0.0) ctx.getString(R.string.card_none)
+                else Exposure.formatDuration(aboveMin / 60.0, ctx.getString(R.string.duration_over_24h)))
         )
         val gap = 20f
         val tw = (w - 2 * pad - 2 * gap) / 3
@@ -167,9 +168,9 @@ class SessionCardRenderer(private val ctx: Context) {
             val ep = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = medium; textSize = 32f; color = if (warn) c(R.color.level_loud) else text
             }
-            cv.drawText(String.format(Locale.getDefault(), "≈ %.0f%% of a daily noise dose", dose), pad, exposureTop + 32f, ep)
+            cv.drawText(ctx.getString(R.string.card_dose, dose), pad, exposureTop + 32f, ep)
             val np = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = regular; textSize = 25f; color = text3 }
-            val line = "NIOSH limit: 85 dBA for 8 h, halving every 3 dB · at this level ${Exposure.formatDuration(allowed)} a day"
+            val line = ctx.getString(R.string.card_niosh, Exposure.formatDuration(allowed, ctx.getString(R.string.duration_over_24h)))
             cv.drawText(TextUtils.ellipsize(line, np, w - 2 * pad, TextUtils.TruncateAt.END).toString(), pad, exposureTop + 74f, np)
         }
 
@@ -177,10 +178,10 @@ class SessionCardRenderer(private val ctx: Context) {
         val fy = h - pad - 8f
         drawMark(cv, pad, fy - 40f, 44f)
         val fp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 28f; color = text2 }
-        cv.drawText("Measured with Torann", pad + 60f, fy - 8f, fp)
+        cv.drawText(ctx.getString(R.string.share_text), pad + 60f, fy - 8f, fp)
         val note = if (card.calibrationOffset != 0f)
-            String.format(Locale.getDefault(), "Phone measurement · offset %+.1f dB", card.calibrationOffset)
-        else "Phone measurement · estimate"
+            ctx.getString(R.string.card_note_offset, card.calibrationOffset)
+        else ctx.getString(R.string.card_note_estimate)
         fp.typeface = regular; fp.color = text3; fp.textSize = 24f
         cv.drawText(note, w - pad - fp.measureText(note), fy - 8f, fp)
         return bmp
@@ -217,14 +218,14 @@ class SessionCardRenderer(private val ctx: Context) {
         p.color = ColorUtils.setAlphaComponent(Color.WHITE, 12)
         cv.drawRoundRect(r, 36f, 36f, p)
         val head = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 26f; color = text2 }
-        cv.drawText("Timeline", r.left + 28f, r.top + 42f, head)
+        cv.drawText(ctx.getString(R.string.card_timeline), r.left + 28f, r.top + 42f, head)
         val legend = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = regular; textSize = 22f; color = text3 }
-        val legendText = "line = average · band = peaks"
+        val legendText = ctx.getString(R.string.card_timeline_legend)
         cv.drawText(legendText, r.right - 28f - legend.measureText(legendText), r.top + 42f, legend)
 
         val t = card.timeline
         if (t == null || t.size < 2) {
-            val msg = "Not enough data for a timeline"
+            val msg = ctx.getString(R.string.card_timeline_empty)
             cv.drawText(msg, r.centerX() - legend.measureText(msg) / 2, r.centerY(), legend)
             return
         }

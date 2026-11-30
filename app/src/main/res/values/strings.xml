@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Torann</string>
+    <string name="app_name" translatable="false">Torann</string>
     <string name="nav_live">Live</string>
     <string name="nav_history">History</string>
     <string name="nav_map">Map</string>
@@ -8,8 +8,8 @@
     <string name="stop_monitoring">Stop</string>
     <string name="status_listening">Listening</string>
     <string name="status_idle">Idle</string>
-    <string name="unit_db">dBA</string>
-    <string name="placeholder_value">--</string>
+    <string name="unit_db" translatable="false">dBA</string>
+    <string name="placeholder_value" translatable="false">--</string>
     <string name="stat_min">Min</string>
     <string name="stat_avg">Avg</string>
     <string name="stat_peak">Peak</string>
@@ -93,7 +93,10 @@
     <string name="export_window">Include measured levels around each note</string>
     <string name="export_window_sub">Adds Leq, max, min and number of stored readings within ±5 minutes of each note.</string>
     <string name="export_button">Export CSV</string>
-    <string name="export_count">%1$d notes</string>
+    <plurals name="export_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
     <string name="export_none">No notes match</string>
     <string name="export_failed">Export failed</string>
     <string name="export_subject">Torann notes</string>
@@ -116,4 +119,94 @@
     <string name="sessions_title">Sessions</string>
     <string name="sessions_sub">Your recordings · tap to share as an image</string>
     <string name="sessions_empty">No recordings in this period yet.</string>
+    <!-- Noise levels -->
+    <string name="level_quiet">Quiet</string>
+    <string name="level_moderate">Moderate</string>
+    <string name="level_busy">Busy</string>
+    <string name="level_loud">Loud</string>
+    <string name="level_extreme">Very loud</string>
+    <string name="level_quiet_range">Under 40 dB</string>
+    <string name="level_moderate_range">40–59 dB</string>
+    <string name="level_busy_range">60–74 dB</string>
+    <string name="level_loud_range">75–89 dB</string>
+    <string name="level_extreme_range">90+ dB</string>
+    <string name="level_quiet_hint">Library, quiet room</string>
+    <string name="level_moderate_hint">Conversation, office</string>
+    <string name="level_busy_hint">Busy restaurant, traffic</string>
+    <string name="level_loud_hint">Heavy traffic, loud music</string>
+    <string name="level_extreme_hint">Long exposure can harm hearing</string>
+
+    <!-- Quick tags -->
+    <string name="tag_construction">Construction</string>
+    <string name="tag_street">Street noise</string>
+    <string name="tag_cars">Cars</string>
+    <string name="tag_mopeds">Mopeds &amp; motorbikes</string>
+    <string name="tag_trucks">Trucks &amp; buses</string>
+    <string name="tag_people">People talking</string>
+    <string name="tag_music">Music</string>
+    <string name="tag_neighbours">Neighbours</string>
+    <string name="tag_sirens">Sirens</string>
+    <string name="tag_aircraft">Aircraft</string>
+    <string name="tag_trains">Trains &amp; trams</string>
+    <string name="tag_dogs">Dogs</string>
+    <string name="tag_machinery">Machinery &amp; AC</string>
+    <string name="tag_nature">Wind, rain &amp; nature</string>
+
+    <!-- Live -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Good night</string>
+    <string name="stat_avg_leq">Avg (Leq)</string>
+
+    <!-- History -->
+    <string name="stat_quietest">Quietest</string>
+    <string name="stat_loudest">Loudest</string>
+    <string name="session_avg">avg %1$.0f</string>
+    <string name="session_peak">peak %1$.0f dBA</string>
+    <string name="insight_loudest_hour">Loudest around %1$s</string>
+    <string name="insight_loud_share">%1$.0f%% of readings at 75 dB or more</string>
+    <string name="rhythm_at">At</string>
+    <string name="db_avg">%1$.0f dB avg</string>
+    <string name="tooltip_notes">Notes %1$s</string>
+    <string name="no_data">no data</string>
+    <string name="no_data_title">No data</string>
+    <string name="duration_over_24h">over 24 h</string>
+
+    <!-- Map -->
+    <string name="spot_title_level">%1$s spot</string>
+    <plurals name="readings_count">
+        <item quantity="one">%1$d reading</item>
+        <item quantity="other">%1$d readings</item>
+    </plurals>
+    <string name="period_day">Day</string>
+    <string name="period_evening">Evening</string>
+    <string name="period_night">Night</string>
+    <string name="nights_quieter">Nights are %1$.0f dB quieter than days on average.</string>
+    <string name="nights_louder">Nights are %1$.0f dB louder than days on average.</string>
+    <string name="nights_same">Nights are about as loud as days.</string>
+    <string name="day_night_caption">Bars show min–max on a 30–100 dB scale; dot = average.</string>
+    <string name="location_unknown">Unknown location</string>
+
+    <!-- Microphone / notification -->
+    <string name="mic_unprocessed">Unprocessed</string>
+    <string name="mic_voice_recognition">Voice recognition (no AGC)</string>
+    <string name="mic_default">Default mic</string>
+    <string name="mic_demo">Demo signal</string>
+    <string name="notification_starting">Starting…</string>
+    <string name="notification_text">Now %1$.0f dBA · Peak %2$.0f dBA</string>
+
+    <!-- Share card -->
+    <string name="card_peak">Peak</string>
+    <string name="card_average">Average (Leq)</string>
+    <string name="card_minimum">Minimum</string>
+    <string name="card_time_above">Time ≥ 85 dB</string>
+    <string name="card_none">none</string>
+    <string name="card_dose">≈ %1$.0f%% of a daily noise dose</string>
+    <string name="card_niosh">At this level the NIOSH limit is %1$s a day (85 dBA for 8 h, halving every 3 dB)</string>
+    <string name="card_note_offset">Phone measurement · offset %1$+.1f dB</string>
+    <string name="card_note_estimate">Phone measurement · estimate</string>
+    <string name="card_timeline">Timeline</string>
+    <string name="card_timeline_legend">line = average · band = peaks</string>
+    <string name="card_timeline_empty">Not enough data for a timeline</string>
 </resources>

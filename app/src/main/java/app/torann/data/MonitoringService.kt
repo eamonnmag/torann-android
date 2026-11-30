@@ -274,16 +274,16 @@ class MonitoringService : Service(), LocationListener {
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val unprocessed = am.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
         val sources = buildList {
-            if (unprocessed) add(MediaRecorder.AudioSource.UNPROCESSED to "Unprocessed")
-            add(MediaRecorder.AudioSource.VOICE_RECOGNITION to "Voice recognition (no AGC)")
-            add(MediaRecorder.AudioSource.MIC to "Default mic")
+            if (unprocessed) add(MediaRecorder.AudioSource.UNPROCESSED to getString(R.string.mic_unprocessed))
+            add(MediaRecorder.AudioSource.VOICE_RECOGNITION to getString(R.string.mic_voice_recognition))
+            add(MediaRecorder.AudioSource.MIC to getString(R.string.mic_default))
         }
 
         var record: AudioRecord? = null
         var readSamples = 0
         if (BuildConfig.DEMO) {
             // Demo build (store screenshots): synthetic signal instead of the microphone.
-            readSamples = 4800; sampleRate = 48000; audioSourceLabel = "Demo signal"
+            readSamples = 4800; sampleRate = 48000; audioSourceLabel = getString(R.string.mic_demo)
         } else outer@ for ((src, label) in sources) for (rate in SAMPLE_RATES) {
             val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             if (minBuf <= 0) continue
@@ -504,9 +504,8 @@ class MonitoringService : Service(), LocationListener {
     // ---------------------------------------------------------------- notification
 
     private fun buildNotification(db: Float?): Notification {
-        val text = if (db == null) "Starting…" else String.format(
-            Locale.getDefault(), "Now %.0f dBA · Peak %.0f dBA", db, sessionPeak
-        )
+        val text = if (db == null) getString(R.string.notification_starting)
+            else getString(R.string.notification_text, db, sessionPeak)
         val contentIntent = PendingIntent.getActivity(
             this, 0,
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),

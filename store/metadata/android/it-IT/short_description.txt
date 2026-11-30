@@ -1,0 +1,1 @@
+Misura il rumore in dBA, annota cosa senti, mappa i punti rumorosi ed esporta.

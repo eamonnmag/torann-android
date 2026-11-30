@@ -50,7 +50,7 @@ object NoteExporter {
         val dir = File(ctx.cacheDir, "exports").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() } // keep only the latest export
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        val tagPart = tag?.let { "-" + QuickTag.label(it).lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), "-").trim('-') }.orEmpty()
+        val tagPart = tag?.let { "-" + it.removePrefix(QuickTag.CUSTOM_PREFIX).lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), "-").trim('-') }.orEmpty()
         val file = File(dir, "torann-notes$tagPart-$stamp.csv")
         // UTF-8 BOM so Excel shows accents/emoji correctly.
         file.writeBytes(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + csv.toByteArray(Charsets.UTF_8))

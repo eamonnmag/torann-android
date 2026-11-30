@@ -61,8 +61,8 @@ class HistoryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.content.applyInsetPadding(top = true, bottom = true)
 
-        binding.statMin.statLabel.text = "Quietest"
-        binding.statPeak.statLabel.text = "Loudest"
+        binding.statMin.statLabel.setText(R.string.stat_quietest)
+        binding.statPeak.statLabel.setText(R.string.stat_loudest)
         binding.statCount.statLabel.setText(R.string.stat_readings)
 
         binding.btnExport.setOnClickListener {
@@ -122,7 +122,7 @@ class HistoryFragment : Fragment() {
         val ctx = requireContext()
         b.tvSessionsEmpty.visibility = if (sessions.isEmpty()) View.VISIBLE else View.GONE
         b.sessionRows.removeAllViews()
-        val dateFmt = SimpleDateFormat("EEE d MMM · HH:mm", Locale.getDefault())
+        val dateFmt = app.torann.L10n.dateFormat("EEEdMMMHHmm")
         sessions.forEach { s ->
             val row = app.torann.databinding.ItemSessionBinding.inflate(layoutInflater, b.sessionRows, false)
             val peak = s.peakDb ?: 0f
@@ -131,9 +131,9 @@ class HistoryFragment : Fragment() {
             row.tvTitle.text = s.title ?: dateFmt.format(Date(s.startTs))
             row.tvMeta.text = buildString {
                 if (s.title != null) append(dateFmt.format(Date(s.startTs))).append(" · ")
-                append(app.torann.ui.share.Exposure.formatDuration(s.durationMs / 3_600_000.0))
-                s.leq?.let { append(String.format(Locale.getDefault(), " · avg %.0f", it)) }
-                append(String.format(Locale.getDefault(), " · peak %.0f dBA", peak))
+                append(app.torann.ui.share.Exposure.formatDuration(s.durationMs / 3_600_000.0, getString(R.string.duration_over_24h)))
+                s.leq?.let { append(" · ").append(getString(R.string.session_avg, it)) }
+                append(" · ").append(getString(R.string.session_peak, peak))
             }
             val open = View.OnClickListener {
                 if (childFragmentManager.findFragmentByTag(ShareSessionSheet.TAG) == null)
@@ -192,12 +192,12 @@ class HistoryFragment : Fragment() {
         }
         val parts = mutableListOf<String>()
         hours.maxByOrNull { it.avgDb }?.let {
-            parts += String.format(Locale.getDefault(), "Loudest around %02d:00", it.hour)
+            parts += getString(R.string.insight_loudest_hour, String.format(Locale.getDefault(), "%02d:00", it.hour))
         }
         val total = zones.sumOf { it.count }
         if (total > 0) {
             val loud = zones.filter { it.bucket == "loud" || it.bucket == "extreme" }.sumOf { it.count }
-            parts += String.format(Locale.getDefault(), "%.0f%% of readings at 75 dB or more", 100f * loud / total)
+            parts += getString(R.string.insight_loud_share, 100f * loud / total)
         }
         b.heroInsight.text = parts.joinToString(" · ")
     }

@@ -5,6 +5,7 @@ Outputs (store/graphics/):
   icon-512.png             512x512 app icon (full-bleed; Play applies the mask)
   feature-graphic.png      1024x500 feature graphic
   phone/NN-name.png        1080x1920 captioned phone screenshots
+  tablet/NN-name.png       2560x1440 captioned tablet screenshots (7" and 10" slots)
 
 Inputs: store/raw-screenshots/*.png (captured from the demo build), Inter font (OFL).
 Requires Pillow and rsvg-convert (for the icon).
@@ -111,22 +112,51 @@ def make_icon():
     return path
 
 
+def framed(shot, width, radius, border=2):
+    """Screenshot scaled to width with rounded corners and a thin outline (RGBA)."""
+    h = int(width * shot.height / shot.width)
+    shot = shot.convert("RGBA").resize((width, h), Image.LANCZOS)
+    out = Image.new("RGBA", (width, h), (0, 0, 0, 0))
+    out.paste(shot, (0, 0), rounded_mask((width, h), radius))
+    ImageDraw.Draw(out).rounded_rectangle([0, 0, width - 1, h - 1], radius, outline=OUTLINE, width=border)
+    return out
+
+
+def paste_with_shadow(img, layer, x, y, blur=18, offset=10, alpha=150):
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    a = layer.split()[3].point(lambda v: alpha if v else 0)
+    sh.paste((0, 0, 0, 255), (x, y + offset), a)
+    sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    img.alpha_composite(sh)
+    img.alpha_composite(layer, (x, y))
+
+
 def make_feature_graphic():
+    """Brand on the left; the tablet Live screen with a share card in front on the right."""
     W, H = 1024, 500
     img = vertical_gradient(W, H, BG_TOP, BG_BOTTOM).convert("RGBA")
-    radial_glow(img, 760, 250, 230, BLUE, 70)
-    draw_waves(img, 470, 1060, 250, 120, 7, 230, phase=0.4)
+    radial_glow(img, 760, 250, 260, BLUE, 60)
+    draw_waves(img, -40, 470, 438, 26, 4, 110, phase=0.4)
 
     mark_path = os.path.join(OUT, "_mark.png")
-    render_svg(icon_svg(220, scale_frac=0.9, background=False), mark_path, 220)
+    render_svg(icon_svg(150, scale_frac=0.9, background=False), mark_path, 150)
     mark = Image.open(mark_path).convert("RGBA")
     os.remove(mark_path)
 
     d = ImageDraw.Draw(img)
-    img.paste(mark, (40, 40), mark)
-    d.text((70, 250), "Torann", font=font(104, 700), fill=TEXT)
-    d.text((74, 372), "Measure, tag and map", font=font(36, 500), fill=TEXT2)
-    d.text((74, 416), "the noise around you", font=font(36, 500), fill=TEXT2)
+    img.alpha_composite(mark, (44, 70))
+    d.text((52, 170), "Torann", font=font(84, 700), fill=TEXT)
+    d.text((56, 280), "Measure, tag and map", font=font(30, 500), fill=TEXT2)
+    d.text((56, 318), "the noise around you", font=font(30, 500), fill=TEXT2)
+
+    # Tablet screen, bleeding off the right edge
+    tab = framed(Image.open(os.path.join(RAW, "tablet", "live.png")), 600, 18)
+    paste_with_shadow(img, tab, 500, 70)
+    # Share card in front, slightly tilted
+    card = framed(Image.open(os.path.join(RAW, "sharecard-post.png")), 270, 16)
+    card = card.rotate(4, resample=Image.BICUBIC, expand=True)
+    paste_with_shadow(img, card, 420, 118, blur=16, offset=12, alpha=170)
+
     path = os.path.join(OUT, "feature-graphic.png")
     img.convert("RGB").save(path, optimize=True)
     return path
@@ -195,11 +225,51 @@ def make_screenshot(idx, raw, title, sub):
     return path
 
 
+TABLET_SCREENS = [
+    ("live.png", "Measure noise in real time", "A-weighted dBA readings with a live gauge"),
+    ("note.png", "Tag what you hear", "Construction, traffic, neighbours — or your own tags"),
+    ("hist1.png", "Your noise history at a glance", "Sessions, averages, peaks and every note on the timeline"),
+    ("map2.png", "Map loud and quiet places", "Levels, sources and day–night profile per spot"),
+    ("share.png", "Share a concert, a race, a night out", "Turn any session into an image with its timeline and noise dose"),
+    ("hist2.png", "Know what's making the noise", "Time in each noise zone, notes by tag, CSV export"),
+]
+
+
+def make_tablet_screenshot(idx, raw, title, sub):
+    """2560x1440 (16:9 landscape, within Play's 1080–7680 px tablet range)."""
+    W, H = 2560, 1440
+    img = vertical_gradient(W, H, BG_TOP, BG_BOTTOM).convert("RGBA")
+    radial_glow(img, W // 2, 200, 700, BLUE, 45)
+    draw_waves(img, -60, W + 60, 268, 30, 5, 90, phase=idx * 0.9)
+
+    d = ImageDraw.Draw(img)
+    tf = font(92, 700)
+    tw = d.textlength(title, font=tf)
+    d.text(((W - tw) / 2, 64), title, font=tf, fill=TEXT)
+    sf = font(44, 400)
+    sw = d.textlength(sub, font=sf)
+    d.text(((W - sw) / 2, 186), sub, font=sf, fill=TEXT2)
+
+    shot = framed(Image.open(os.path.join(RAW, "tablet", raw)), 1900, 40, border=3)
+    paste_with_shadow(img, shot, (W - shot.width) // 2, 320, blur=30, offset=18)
+    fade = Image.new("RGBA", (W, 180), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    for i in range(180):
+        fd.line([(0, i), (W, i)], fill=BG_BOTTOM + (int(255 * (i / 179) ** 1.6),))
+    img.alpha_composite(fade, (0, H - 180))
+
+    path = os.path.join(OUT, "tablet", f"{idx + 1:02d}-{os.path.splitext(raw)[0]}.png")
+    img.convert("RGB").save(path, optimize=True)
+    return path
+
+
 def main():
     os.makedirs(os.path.join(OUT, "phone"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "tablet"), exist_ok=True)
     outs = [make_icon(), make_feature_graphic()]
     for i, (raw, title, sub) in enumerate(SCREENS):
         outs.append(make_screenshot(i, raw, title, sub))
+    tablet = [make_tablet_screenshot(i, *t) for i, t in enumerate(TABLET_SCREENS)]
     # Mirror into the fastlane "supply" layout (metadata/android/en-US/images)
     import shutil
     img_dir = os.path.join(ROOT, "metadata", "android", "en-US", "images")
@@ -211,10 +281,19 @@ def main():
     shutil.copy(outs[1], os.path.join(img_dir, "featureGraphic.png"))
     for i, p in enumerate(outs[2:], start=1):
         shutil.copy(p, os.path.join(shots_dir, f"{i}_en-US.png"))
+    # Same landscape set for both tablet slots
+    for slot in ("sevenInchScreenshots", "tenInchScreenshots"):
+        sd = os.path.join(img_dir, slot)
+        os.makedirs(sd, exist_ok=True)
+        for f in os.listdir(sd):
+            os.remove(os.path.join(sd, f))
+        for i, p in enumerate(tablet, start=1):
+            shutil.copy(p, os.path.join(sd, f"{i}_en-US.png"))
+    outs += tablet
 
     for p in outs:
         im = Image.open(p)
-        print(f"{os.path.relpath(p, ROOT):38s} {im.size[0]}x{im.size[1]} {im.mode} {os.path.getsize(p)//1024} KB")
+        print(f"{os.path.relpath(p, ROOT):44s} {im.size[0]}x{im.size[1]} {im.mode} {os.path.getsize(p)//1024} KB")
 
 
 if __name__ == "__main__":

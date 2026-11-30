@@ -111,7 +111,7 @@ class NoteSheet : BottomSheetDialogFragment() {
 
     private fun renderSnapshot() {
         val ctx = requireContext()
-        val time = SimpleDateFormat("EEE HH:mm", Locale.getDefault()).format(Date(timestamp))
+        val time = app.torann.L10n.dateFormat("EEEHHmm").format(Date(timestamp))
         val l = level
         if (l != null) {
             val nl = NoiseLevel.of(l)

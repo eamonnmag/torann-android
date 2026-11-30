@@ -290,14 +290,13 @@ class MapFragment : Fragment() {
             val ctx = requireContext()
 
             val level = NoiseLevel.of(cluster.avgDb)
-            b.tvLocationTitle.text = level.label + " spot"
+            b.tvLocationTitle.text = getString(R.string.spot_title_level, level.label)
             b.tvLocationTitle.setCompoundDrawablesRelative(
                 LevelGlyphDrawable.forLevel(ctx, level, 20), null, null, null
             )
             b.tvLocationTitle.compoundDrawablePadding = dp(10)
-            b.tvLocationCoords.text = String.format(
-                Locale.getDefault(), "%.3f, %.3f · %d readings", cluster.lat, cluster.lng, cluster.count
-            )
+            b.tvLocationCoords.text = String.format(Locale.getDefault(), "%.3f, %.3f · ", cluster.lat, cluster.lng) +
+                resources.getQuantityString(R.plurals.readings_count, cluster.count, cluster.count)
             b.spotAvg.statValue.text = String.format(Locale.getDefault(), "%.0f dB", cluster.avgDb)
             b.spotAvg.statValue.setTextColor(ContextCompat.getColor(ctx, NoiseLevel.of(cluster.avgDb).color))
             b.spotRange.statValue.text = String.format(
@@ -344,9 +343,9 @@ class MapFragment : Fragment() {
 
         data class Part(val key: String, val label: String, val hours: String, val color: Int)
         val parts = listOf(
-            Part("day", "Day", "06–18", ContextCompat.getColor(ctx, R.color.period_day)),
-            Part("evening", "Evening", "18–23", ContextCompat.getColor(ctx, R.color.period_evening)),
-            Part("night", "Night", "23–06", ContextCompat.getColor(ctx, R.color.period_night))
+            Part("day", getString(R.string.period_day), "06–18", ContextCompat.getColor(ctx, R.color.period_day)),
+            Part("evening", getString(R.string.period_evening), "18–23", ContextCompat.getColor(ctx, R.color.period_evening)),
+            Part("night", getString(R.string.period_night), "23–06", ContextCompat.getColor(ctx, R.color.period_night))
         )
         val byKey = periods.associateBy { it.period }
         val total = periods.sumOf { it.count }
@@ -390,7 +389,7 @@ class MapFragment : Fragment() {
             })
             // average + range
             row.addView(TextView(ctx).apply {
-                text = if (st == null) "no data" else String.format(
+                text = if (st == null) getString(R.string.no_data) else String.format(
                     Locale.getDefault(), "%.0f dB\n%.0f–%.0f", st.avgDb, st.minDb, st.maxDb
                 )
                 gravity = Gravity.END
@@ -413,13 +412,13 @@ class MapFragment : Fragment() {
         val compare = if (day != null && night != null) {
             val diff = day.avgDb - night.avgDb
             when {
-                diff >= 1f -> String.format(Locale.getDefault(), "Nights are %.0f dB quieter than days on average.", diff)
-                diff <= -1f -> String.format(Locale.getDefault(), "Nights are %.0f dB louder than days on average.", -diff)
-                else -> "Nights are about as loud as days."
+                diff >= 1f -> getString(R.string.nights_quieter, diff)
+                diff <= -1f -> getString(R.string.nights_louder, -diff)
+                else -> getString(R.string.nights_same)
             }
         } else null
         container.addView(TextView(ctx).apply {
-            text = listOfNotNull(compare, "Bars show min–max on a 30–100 dB scale; dot = average.").joinToString("\n")
+            text = listOfNotNull(compare, getString(R.string.day_night_caption)).joinToString("\n")
             TextViewCompat.setTextAppearance(this, com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             setTextColor(ContextCompat.getColor(ctx, R.color.text_tertiary))
         })

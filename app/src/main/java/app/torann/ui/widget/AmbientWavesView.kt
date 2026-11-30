@@ -74,7 +74,7 @@ class AmbientWavesView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w == 0f) return
 
-        val animate = running && ValueAnimator.areAnimatorsEnabled()
+        val animate = running && animatorsEnabled()
         val now = System.nanoTime()
         if (animate) {
             val dt = if (lastFrame == 0L) 0f else ((now - lastFrame) / 1e9f).coerceAtMost(0.05f)

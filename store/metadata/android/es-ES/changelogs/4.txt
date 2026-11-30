@@ -1,0 +1,4 @@
+• Ahora en francés, italiano, alemán, español e irlandés
+• Diseño para tablets con barra de navegación lateral
+• Nuevo logo con colores irlandeses
+• Correcciones para Android 7

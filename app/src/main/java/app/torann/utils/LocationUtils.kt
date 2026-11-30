@@ -57,7 +57,7 @@ object LocationUtils {
     }
     
     fun formatLocation(latitude: Double?, longitude: Double?): String {
-        if (latitude == null || longitude == null) return "Unknown location"
+        if (latitude == null || longitude == null) return app.torann.L10n.str(app.torann.R.string.location_unknown)
         return "${latitude.toString().take(6)}°, ${longitude.toString().take(6)}°"
     }
 }

@@ -236,7 +236,7 @@ class LiveFragment : Fragment() {
         if (monitoring && svc != null) {
             b.tvStatsHeader.setText(R.string.stats_session)
             b.statMin.statLabel.setText(R.string.stat_min)
-            b.statAvg.statLabel.text = getString(R.string.stat_avg) + " (Leq)"
+            b.statAvg.statLabel.text = getString(R.string.stat_avg_leq)
             b.statPeak.statLabel.setText(R.string.stat_peak)
             b.statMin.statValue.text = fmt(svc.sessionMin)
             b.statAvg.statValue.text = fmt(svc.sessionLeq)
@@ -296,10 +296,10 @@ class LiveFragment : Fragment() {
     }
 
     private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
-        in 5..11 -> "Good morning"
-        in 12..17 -> "Good afternoon"
-        in 18..22 -> "Good evening"
-        else -> "Good night"
+        in 5..11 -> getString(R.string.greeting_morning)
+        in 12..17 -> getString(R.string.greeting_afternoon)
+        in 18..22 -> getString(R.string.greeting_evening)
+        else -> getString(R.string.greeting_night)
     }
 
     private fun startOfToday(): Long = Calendar.getInstance().apply {

@@ -117,7 +117,7 @@ class RangeChartView @JvmOverloads constructor(
         this.end = end
         maxDb = maxOf(110f, (points.maxOfOrNull { it.max } ?: 0f) + 5f)
         selected = -1
-        if (animate && ValueAnimator.areAnimatorsEnabled()) {
+        if (animate && animatorsEnabled()) {
             ValueAnimator.ofFloat(0f, 1f).apply {
                 duration = 500
                 interpolator = DecelerateInterpolator()
@@ -219,10 +219,10 @@ class RangeChartView @JvmOverloads constructor(
         val cx = x(p.t)
         canvas.drawLine(cx, padT, cx, height - padB, cursorPaint)
         val title = tooltipTimeFormatter(p.t)
-        val value = String.format(Locale.getDefault(), "%.0f dB avg", p.avg)
+        val value = context.getString(app.torann.R.string.db_avg, p.avg)
         val range = String.format(Locale.getDefault(), "%.0f–%.0f dB · %s", p.min, p.max,
             NoiseLevel.of(p.avg).label)
-        val noteLine = notesIn(p).let { if (it.isEmpty()) "" else "Notes $it" }
+        val noteLine = notesIn(p).let { if (it.isEmpty()) "" else context.getString(app.torann.R.string.tooltip_notes, it) }
         val tw = maxOf(tipTitle.measureText(title), tipValue.measureText(value), tipTitle.measureText(range),
             tipTitle.measureText(noteLine)) + 20 * d
         val th = (if (noteLine.isEmpty()) 58 else 76) * d

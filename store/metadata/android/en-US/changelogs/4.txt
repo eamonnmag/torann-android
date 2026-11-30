@@ -1,0 +1,4 @@
+• Now in French, Italian, German, Spanish and Irish
+• Tablet layouts with a side navigation rail
+• New Irish-themed logo
+• Fixes for Android 7

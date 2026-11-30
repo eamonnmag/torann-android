@@ -17,7 +17,7 @@ object Exposure {
     /** Daily noise dose in percent for [durationHours] at [leq] dBA. */
     fun dosePercent(leq: Double, durationHours: Double): Double = 100.0 * durationHours / allowedHours(leq)
 
-    fun formatDuration(hours: Double): String {
+    fun formatDuration(hours: Double, over24h: String = "> 24 h"): String {
         val minutes = hours * 60
         return when {
             minutes < 1 -> "${(minutes * 60).toInt().coerceAtLeast(1)} s"
@@ -26,7 +26,7 @@ object Exposure {
                 val h = hours.toInt(); val m = ((hours - h) * 60).toInt()
                 if (m == 0) "$h h" else "$h h $m min"
             }
-            else -> "over 24 h"
+            else -> over24h
         }
     }
 }
